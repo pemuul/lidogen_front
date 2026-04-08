@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lidogen Demo Frontend</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --primary: #2563eb;
+      --primary-soft: #e9f0ff;
+      --border: #dbe3ef;
+      --text: #0f172a;
+      --muted: #64748b;
+      --success: #16a34a;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; font-family: Inter, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      overflow: hidden;
+    }
+
+    .sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 20px 14px;
+      gap: 18px;
+      overflow-y: auto;
+    }
+
+    .logo { font-size: 20px; font-weight: 700; color: var(--primary); padding: 8px 12px; }
+    .nav-title { font-size: 11px; text-transform: uppercase; color: var(--muted); font-weight: 700; margin: 0 12px; }
+    .nav-item {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      color: #334155;
+      cursor: pointer;
+      margin-top: 6px;
+      border: 1px solid transparent;
+      transition: 0.2s;
+    }
+    .nav-item:hover, .nav-item.active { background: var(--primary-soft); border-color: #bfd2ff; color: var(--primary); font-weight: 600; }
+
+    .main {
+      padding: 24px;
+      overflow-y: auto;
+    }
+
+    .topbar {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    select, input, textarea, button {
+      font: inherit;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      background: white;
+    }
+
+    button { cursor: pointer; font-weight: 600; }
+    .btn-primary { background: var(--primary); color: white; border-color: var(--primary); }
+    .btn-outline { background: white; color: var(--primary); }
+
+    .tab { display: none; }
+    .tab.active { display: block; }
+
+    .title { font-size: 28px; font-weight: 700; margin: 0 0 8px; }
+    .subtitle { color: var(--muted); margin: 0 0 20px; }
+
+    .grid { display: grid; gap: 14px; }
+    .grid.two { grid-template-columns: 1fr 1fr; }
+    .grid.three { grid-template-columns: repeat(3, 1fr); }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: #eef2ff;
+      color: #1d4ed8;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .list-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+
+    .mode-toggle {
+      display: inline-flex;
+      background: #e2e8f0;
+      border-radius: 10px;
+      padding: 4px;
+      margin-bottom: 16px;
+    }
+    .mode-toggle button { border: none; background: transparent; }
+    .mode-toggle button.active { background: white; }
+
+    .hidden { display: none !important; }
+
+    .kanban {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .col { background: #eef3fb; border: 1px solid var(--border); border-radius: 12px; padding: 10px; }
+    .lead {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      background: white;
+      padding: 10px;
+      margin: 8px 0;
+      cursor: pointer;
+    }
+
+    .metric { font-size: 26px; font-weight: 700; }
+    .muted { color: var(--muted); font-size: 13px; }
+
+    .logs { max-height: 280px; overflow: auto; }
+    .log { border-left: 3px solid var(--primary); padding: 8px 12px; margin-bottom: 8px; background: #f8fbff; border-radius: 8px; }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 30px;
+    }
+    .modal.active { display: flex; }
+
+    .modal-content {
+      width: min(1100px, 96vw);
+      height: min(90vh, 900px);
+      background: white;
+      border-radius: 16px;
+      padding: 22px;
+      overflow-y: auto;
+    }
+
+    .timeline { border-left: 2px solid var(--border); margin-left: 8px; padding-left: 12px; }
+    .timeline-item { margin-bottom: 12px; }
+
+    @media (max-width: 1100px) {
+      body { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .grid.two, .grid.three, .kanban { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="logo">🚀 Lidogen</div>
+
+    <div>
+      <div class="nav-title">Проекты</div>
+      <div class="nav-item active" data-tab="projects">📁 Проекты</div>
+      <div class="nav-item" data-tab="about">🏢 О проекте</div>
+    </div>
+
+    <div>
+      <div class="nav-title">Проектный контур</div>
+      <div class="nav-item" data-tab="leadbase">🔍 База лидов</div>
+      <div class="nav-item" data-tab="analytics">📊 Дашборд</div>
+      <div class="nav-item" data-tab="inbox">💬 Inbox</div>
+    </div>
+
+    <div>
+      <div class="nav-title">Workspace</div>
+      <div class="nav-item" data-tab="crm">📦 Интеграции</div>
+      <div class="nav-item" data-tab="billing">💳 Подписка</div>
+      <div class="nav-item" data-tab="settings">⚙️ Настройки и команда</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <div style="font-size:12px;color:var(--muted)">Активный проект</div>
+        <select id="projectSelect"></select>
+      </div>
+      <div class="muted">Дашборд, Inbox и База лидов переключаются по выбранному проекту.</div>
+    </div>
+
+    <section id="projects" class="tab active">
+      <h1 class="title">Проекты</h1>
+      <p class="subtitle">Один аккаунт → несколько проектов. В демо-тарифе: до 1 проекта, в Pro и Scale — больше.</p>
+      <div id="projectsGrid" class="grid three"></div>
+    </section>
+
+    <section id="about" class="tab">
+      <h1 class="title">О проекте Lidogen</h1>
+      <p class="subtitle">Lidogen ищет потенциальных клиентов в открытых чатах и каналах, квалифицирует лидов и передает их в вашу внутреннюю систему. Менеджеры работают уже с готовым входящим потоком.</p>
+      <div class="grid two">
+        <div class="card">
+          <h3>Что делает продукт</h3>
+          <ul>
+            <li>Собирает лиды из Telegram, VK и других источников.</li>
+            <li>Фильтрует релевантные запросы по проектному промпту.</li>
+            <li>Отдает лидов в Inbox и CRM без ручного парсинга.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Зачем это бизнесу</h3>
+          <ul>
+            <li>Сокращение времени поиска лидов.</li>
+            <li>Прозрачная аналитика по дням/месяцам и каналам.</li>
+            <li>Командная работа с проектами и ограничениями по тарифу.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="leadbase" class="tab">
+      <h1 class="title">База лидов</h1>
+      <p class="subtitle">Настраивайте промпт для генерации фильтров и подключайте чаты в экспертном режиме.</p>
+
+      <div class="mode-toggle">
+        <button id="setupModeBtn" class="active">Настройка</button>
+        <button id="expertModeBtn">Режим эксперта</button>
+      </div>
+
+      <div id="setupMode" class="card">
+        <label>Промпт проекта (рекап/описание ICP и задач):</label>
+        <textarea id="promptText" rows="5" placeholder="Например: Ищем запросы от e-commerce компаний на внедрение AI-ассистента в продажи..."></textarea>
+        <div style="margin-top:10px;display:flex;gap:10px;align-items:center;">
+          <button id="generateConfigBtn" class="btn-primary">Сгенерировать настройку</button>
+          <span id="generatedInfo" class="muted">Пока не сгенерировано.</span>
+        </div>
+      </div>
+
+      <div id="expertMode" class="hidden">
+        <div class="card" style="margin-bottom:12px;">
+          <div style="display:flex;gap:10px;align-items:center;">
+            <select id="platformSelect"><option>Telegram</option><option>VK</option></select>
+            <input id="chatSearch" type="text" placeholder="Поиск чатов: crm, маркетинг, интегратор..." />
+            <button class="btn-outline" id="addTestDataBtn">Добавить тестовые данные</button>
+          </div>
+        </div>
+        <div id="chatResults" class="card"></div>
+      </div>
+    </section>
+
+    <section id="analytics" class="tab">
+      <h1 class="title">Дашборд аналитики</h1>
+      <p class="subtitle">Сводка проекта, ежедневная и ежемесячная динамика, плюс системные логи.</p>
+      <div style="display:flex;gap:8px;margin-bottom:12px;">
+        <button id="dailyBtn" class="btn-primary">Ежедневно</button>
+        <button id="monthlyBtn" class="btn-outline">Ежемесячно</button>
+      </div>
+      <div id="metrics" class="grid three" style="margin-bottom:12px;"></div>
+      <div class="grid two">
+        <div class="card">
+          <h3>Динамика</h3>
+          <div id="chart" class="logs"></div>
+        </div>
+        <div class="card">
+          <h3>Логи системы</h3>
+          <div id="logs" class="logs"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="inbox" class="tab">
+      <h1 class="title">Inbox</h1>
+      <p class="subtitle">Кликните на лида, чтобы открыть полную детализацию на весь экран.</p>
+      <div id="inboxBoard" class="kanban"></div>
+    </section>
+
+    <section id="crm" class="tab">
+      <h1 class="title">Интеграции</h1>
+      <p class="subtitle">Оставлено как было: карточки интеграций CRM и вебхуков.</p>
+      <div class="grid three">
+        <div class="card"><h3>amoCRM</h3><p class="muted">Подключено</p></div>
+        <div class="card"><h3>Bitrix24</h3><p class="muted">Не подключено</p></div>
+        <div class="card"><h3>Webhook API</h3><p class="muted">Активно</p></div>
+      </div>
+    </section>
+
+    <section id="billing" class="tab">
+      <h1 class="title">Подписка и лимиты</h1>
+      <p class="subtitle">Оставлено в прежней логике, но добавлены ограничения по проектам/каналам/команде.</p>
+      <div class="grid three" id="plans"></div>
+    </section>
+
+    <section id="settings" class="tab">
+      <h1 class="title">Настройки и команда</h1>
+      <p class="subtitle">Управление менеджерами и доступами согласно тарифу.</p>
+      <div class="card" style="margin-bottom:12px;">
+        <div id="teamLimit" class="muted"></div>
+        <button class="btn-outline" id="inviteBtn" style="margin-top:10px;">Пригласить менеджера (демо-клик)</button>
+      </div>
+      <div class="card" id="teamList"></div>
+    </section>
+  </main>
+
+  <div id="leadModal" class="modal">
+    <div class="modal-content" id="leadModalContent"></div>
+  </div>
+
+  <script>
+    const state = {
+      activeProjectId: 'p1',
+      analyticsMode: 'daily',
+      plans: [
+        { name: 'Demo (3 дня)', projects: 1, channelsPerProject: 2, team: 2, price: '0 ₽' },
+        { name: 'Pro', projects: 5, channelsPerProject: 10, team: 10, price: '19 900 ₽' },
+        { name: 'Scale', projects: 20, channelsPerProject: 30, team: 50, price: '59 900 ₽' },
+      ],
+      currentPlan: 'Demo (3 дня)',
+      projects: [
+        {
+          id: 'p1',
+          name: 'AI Sales Agency',
+          channels: ['Telegram', 'VK'],
+          leadSources: ['@sales_hub', '@ai_for_biz', 'vk.com/market_b2b'],
+          chats: [
+            { name: '@sales_hub', platform: 'Telegram', members: 12400, enabled: true },
+            { name: '@ai_for_biz', platform: 'Telegram', members: 9200, enabled: true },
+            { name: 'vk.com/market_b2b', platform: 'VK', members: 16800, enabled: false }
+          ],
+          analytics: {
+            daily: { leads: 48, qualified: 17, conversion: '35%', series: [7,6,4,8,9,5,9] },
+            monthly: { leads: 1020, qualified: 340, conversion: '33%', series: [120,160,150,180,140,120,150] }
+          },
+          logs: [
+            '08:42 — Синхронизация Telegram завершена: +14 новых лидов',
+            '09:15 — Квалификатор применил новый промпт v2.1',
+            '10:05 — Передано в CRM: 6 карточек',
+            '11:22 — Лимит канала Telegram близок к 80%'
+          ],
+          inbox: {
+            new: [{ id: 'l1', name: 'Игорь, EcomPro', source: 'Telegram', note: 'Нужна интеграция AI-бота в отдел продаж', history: ['Клиент спросил про сроки внедрения', 'Мы ответили: пилот 7 дней'], actions: ['Назначен менеджер: Арина', 'Создана сделка в amoCRM'] }],
+            progress: [{ id: 'l2', name: 'Мария, Flux Agency', source: 'VK', note: 'Ищут подрядчика на лидоген в B2B', history: ['Клиент отправил ТЗ', 'Мы уточнили бюджет'], actions: ['Статус: переговоры', 'Follow-up на завтра'] }],
+            won: [{ id: 'l3', name: 'NDA Retail', source: 'Telegram', note: 'Подписали пилот на 3 месяца', history: ['Демонстрация в Zoom', 'Согласовали юр. условия'], actions: ['Счет выставлен', 'Передано в CSM'] }]
+          }
+        },
+        {
+          id: 'p2',
+          name: 'LegalTech Leads',
+          channels: ['Telegram'],
+          leadSources: ['@legal_automation', '@lawyers_network'],
+          chats: [
+            { name: '@legal_automation', platform: 'Telegram', members: 4300, enabled: true },
+            { name: '@lawyers_network', platform: 'Telegram', members: 2800, enabled: false }
+          ],
+          analytics: {
+            daily: { leads: 19, qualified: 8, conversion: '42%', series: [2,3,1,4,2,3,4] },
+            monthly: { leads: 430, qualified: 162, conversion: '37%', series: [52,58,61,74,69,55,61] }
+          },
+          logs: [
+            '09:01 — Обновлен список стоп-слов',
+            '10:14 — Найдено 3 запроса с высоким intent',
+            '12:40 — Автоэкспорт в CRM завершен без ошибок'
+          ],
+          inbox: {
+            new: [{ id: 'l4', name: 'Юрий, LexCore', source: 'Telegram', note: 'Интерес к автоматизации intake-форм', history: ['Запросил кейсы'], actions: ['Отправлен one-pager'] }],
+            progress: [{ id: 'l5', name: 'Анна, Juris', source: 'Telegram', note: 'Смотрит тарифы и SLA', history: ['Обсудили security'], actions: ['Запланирован созвон'] }],
+            won: []
+          }
+        }
+      ],
+      team: [
+        { name: 'Арина', role: 'Admin', projects: ['AI Sales Agency', 'LegalTech Leads'] },
+        { name: 'Никита', role: 'Sales Manager', projects: ['AI Sales Agency'] }
+      ]
+    };
+
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => Array.from(document.querySelectorAll(s));
+
+    function currentProject() { return state.projects.find(p => p.id === state.activeProjectId); }
+
+    function renderProjectSelect() {
+      const select = $('#projectSelect');
+      select.innerHTML = state.projects.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+      select.value = state.activeProjectId;
+      select.onchange = (e) => { state.activeProjectId = e.target.value; renderAllProjectScoped(); };
+    }
+
+    function renderProjects() {
+      $('#projectsGrid').innerHTML = state.projects.map(p => `
+        <div class="card">
+          <h3>${p.name}</h3>
+          <p class="muted">Каналы: ${p.channels.join(', ')}</p>
+          <p class="muted">Источники: ${p.leadSources.length}</p>
+          <span class="pill">${p.inbox.new.length + p.inbox.progress.length + p.inbox.won.length} лидов в работе</span>
+        </div>
+      `).join('');
+    }
+
+    function renderLeadbase() {
+      const p = currentProject();
+      renderChats(p.chats);
+      $('#chatSearch').oninput = (e) => {
+        const q = e.target.value.toLowerCase();
+        renderChats(p.chats.filter(c => c.name.toLowerCase().includes(q)));
+      };
+
+      $('#addTestDataBtn').onclick = () => {
+        p.chats.push({ name: `@test_chat_${Math.floor(Math.random()*100)}`, platform: $('#platformSelect').value, members: 500 + Math.floor(Math.random()*2000), enabled: false });
+        renderChats(p.chats);
+      };
+    }
+
+    function renderChats(chats) {
+      $('#chatResults').innerHTML = chats.map((c, idx) => `
+        <div class="list-item">
+          <div>
+            <strong>${c.name}</strong>
+            <div class="muted">${c.platform} · ${c.members.toLocaleString('ru-RU')} участников</div>
+          </div>
+          <label><input type="checkbox" data-chat="${idx}" ${c.enabled ? 'checked' : ''}/> включен</label>
+        </div>
+      `).join('');
+
+      $$('#chatResults input[type=checkbox]').forEach(cb => {
+        cb.onchange = (e) => {
+          const i = Number(e.target.dataset.chat);
+          currentProject().chats[i].enabled = e.target.checked;
+        };
+      });
+    }
+
+    function renderAnalytics() {
+      const p = currentProject();
+      const d = p.analytics[state.analyticsMode];
+      $('#metrics').innerHTML = `
+        <div class="card"><div class="muted">Найдено лидов</div><div class="metric">${d.leads}</div></div>
+        <div class="card"><div class="muted">Квалифицировано</div><div class="metric">${d.qualified}</div></div>
+        <div class="card"><div class="muted">Конверсия</div><div class="metric">${d.conversion}</div></div>
+      `;
+
+      $('#chart').innerHTML = d.series.map((v,i) => `<div class="log">Период ${i+1}: <strong>${v}</strong> лидов</div>`).join('');
+      $('#logs').innerHTML = p.logs.map(l => `<div class="log">${l}</div>`).join('');
+    }
+
+    function renderInbox() {
+      const p = currentProject();
+      const cols = [
+        { key: 'new', label: 'Новые' },
+        { key: 'progress', label: 'В работе' },
+        { key: 'won', label: 'Сделка' }
+      ];
+
+      $('#inboxBoard').innerHTML = cols.map(c => `
+        <div class="col">
+          <h3>${c.label} (${p.inbox[c.key].length})</h3>
+          ${p.inbox[c.key].map(l => `
+            <div class="lead" data-lead-id="${l.id}">
+              <strong>${l.name}</strong>
+              <div class="muted">${l.source}</div>
+              <div>${l.note}</div>
+            </div>
+          `).join('') || '<div class="muted">Пусто</div>'}
+        </div>
+      `).join('');
+
+      $$('.lead').forEach(el => el.onclick = () => openLead(el.dataset.leadId));
+    }
+
+    function openLead(id) {
+      const p = currentProject();
+      const all = [...p.inbox.new, ...p.inbox.progress, ...p.inbox.won];
+      const lead = all.find(l => l.id === id);
+      $('#leadModalContent').innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+          <div>
+            <h2 style="margin:0 0 6px;">${lead.name}</h2>
+            <div class="muted">Источник: ${lead.source} · Проект: ${p.name}</div>
+          </div>
+          <button class="btn-outline" onclick="document.getElementById('leadModal').classList.remove('active')">Закрыть</button>
+        </div>
+        <div class="grid two" style="margin-top:16px;">
+          <div class="card">
+            <h3>Что написал лид</h3>
+            <p>${lead.note}</p>
+            <h3>Наш ответ</h3>
+            <p>Добрый день! Подобрали для вас релевантный сценарий внедрения. Готовы обсудить на созвоне.</p>
+          </div>
+          <div class="card">
+            <h3>История и действия</h3>
+            <div class="timeline">
+              ${lead.history.map(h => `<div class="timeline-item">📝 ${h}</div>`).join('')}
+              ${lead.actions.map(a => `<div class="timeline-item">✅ ${a}</div>`).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+      $('#leadModal').classList.add('active');
+    }
+
+    function renderPlans() {
+      $('#plans').innerHTML = state.plans.map(pl => `
+        <div class="card" style="border:${pl.name===state.currentPlan ? '2px solid var(--primary)' : '1px solid var(--border)'};">
+          <h3>${pl.name}</h3>
+          <p class="metric" style="font-size:22px;">${pl.price}</p>
+          <p class="muted">Проектов: ${pl.projects}</p>
+          <p class="muted">Каналов на проект: ${pl.channelsPerProject}</p>
+          <p class="muted">Сотрудников: ${pl.team}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderTeam() {
+      const plan = state.plans.find(p => p.name === state.currentPlan);
+      $('#teamLimit').textContent = `Текущий тариф: ${plan.name}. Использовано сотрудников: ${state.team.length}/${plan.team}.`;
+      $('#teamList').innerHTML = state.team.map(t => `
+        <div class="list-item">
+          <div>
+            <strong>${t.name}</strong>
+            <div class="muted">${t.role}</div>
+          </div>
+          <div class="muted">Проекты: ${t.projects.join(', ')}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderAllProjectScoped() {
+      renderLeadbase();
+      renderAnalytics();
+      renderInbox();
+      renderProjects();
+    }
+
+    function initTabs() {
+      $$('.nav-item').forEach(item => {
+        item.onclick = () => {
+          $$('.nav-item').forEach(n => n.classList.remove('active'));
+          item.classList.add('active');
+          const tab = item.dataset.tab;
+          $$('.tab').forEach(t => t.classList.remove('active'));
+          $('#' + tab).classList.add('active');
+        };
+      });
+    }
+
+    function initModes() {
+      $('#setupModeBtn').onclick = () => {
+        $('#setupModeBtn').classList.add('active');
+        $('#expertModeBtn').classList.remove('active');
+        $('#setupMode').classList.remove('hidden');
+        $('#expertMode').classList.add('hidden');
+      };
+      $('#expertModeBtn').onclick = () => {
+        $('#expertModeBtn').classList.add('active');
+        $('#setupModeBtn').classList.remove('active');
+        $('#expertMode').classList.remove('hidden');
+        $('#setupMode').classList.add('hidden');
+      };
+
+      $('#generateConfigBtn').onclick = () => {
+        const text = $('#promptText').value.trim();
+        $('#generatedInfo').textContent = text
+          ? `Настройка сгенерирована: ключей 12, стоп-слов 8, обновлено ${new Date().toLocaleTimeString('ru-RU')}`
+          : 'Введите промпт перед генерацией.';
+      };
+    }
+
+    function initAnalyticsToggle() {
+      $('#dailyBtn').onclick = () => {
+        state.analyticsMode = 'daily';
+        $('#dailyBtn').className = 'btn-primary';
+        $('#monthlyBtn').className = 'btn-outline';
+        renderAnalytics();
+      };
+      $('#monthlyBtn').onclick = () => {
+        state.analyticsMode = 'monthly';
+        $('#monthlyBtn').className = 'btn-primary';
+        $('#dailyBtn').className = 'btn-outline';
+        renderAnalytics();
+      };
+    }
+
+    function initMisc() {
+      $('#inviteBtn').onclick = () => alert('Демо: приглашение отправлено менеджеру на email.');
+      $('#leadModal').onclick = (e) => {
+        if (e.target.id === 'leadModal') $('#leadModal').classList.remove('active');
+      };
+    }
+
+    initTabs();
+    initModes();
+    initAnalyticsToggle();
+    initMisc();
+    renderProjectSelect();
+    renderAllProjectScoped();
+    renderPlans();
+    renderTeam();
+  </script>
+</body>
+</html>
