@@ -1,782 +1,1418 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lidogen — Demo Workspace</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #f3f6fb;
-      --surface: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --line: #dbe4f0;
-      --primary: #2563eb;
-      --primary-soft: #eaf1ff;
-      --success: #16a34a;
-      --warning: #d97706;
-      --danger: #dc2626;
-      --radius: 14px;
-      --shadow: 0 14px 35px rgba(15, 23, 42, 0.08);
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oboyma Lab | Advanced AI Leads Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ==========================================================================
+           1. CSS ПЕРЕМЕННЫЕ И БАЗОВЫЕ НАСТРОЙКИ
+           ========================================================================== */
+        :root { 
+            --primary-blue: #2563eb; 
+            --primary-hover: #1d4ed8; 
+            --primary-light: #eff6ff;
+            --primary-border: #bfdbfe;
+            --secondary-blue: #3b82f6;
+            --indigo: #4f46e5;
+            
+            --bg-color: #f1f5f9; 
+            --surface-color: #ffffff; 
+            --sidebar-bg: #ffffff;
+            --project-panel-bg: #f8fafc;
+            
+            --text-main: #0f172a; 
+            --text-secondary: #334155;
+            --text-muted: #64748b; 
+            
+            --border-color: #e2e8f0; 
+            --border-light: #f1f5f9;
+            
+            --success: #10b981; 
+            --success-light: #d1fae5;
+            --warning: #f59e0b; 
+            --warning-light: #fef3c7;
+            --danger: #ef4444; 
+            --danger-light: #fee2e2;
+            --purple: #8b5cf6;
+            --purple-light: #ede9fe;
+            
+            --radius-sm: 6px;
+            --radius-md: 10px; 
+            --radius-lg: 16px; 
+            --radius-xl: 24px;
+            --radius-full: 9999px;
+            
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05); 
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); 
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            
+            --transition-fast: 0.15s ease;
+            --transition-normal: 0.3s ease;
+        }
 
-    * { box-sizing: border-box; font-family: Inter, sans-serif; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      height: 100vh;
-      display: grid;
-      grid-template-columns: 280px 1fr;
-      overflow: hidden;
-    }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
 
-    .sidebar {
-      background: var(--surface);
-      border-right: 1px solid var(--line);
-      padding: 18px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      overflow: auto;
-    }
+        body { 
+            display: flex; 
+            height: 100vh; 
+            background-color: var(--bg-color); 
+            color: var(--text-main); 
+            overflow: hidden; 
+        }
 
-    .logo { font-size: 20px; font-weight: 700; color: var(--primary); padding: 10px 12px; }
-    .section-title { font-size: 11px; text-transform: uppercase; letter-spacing: .4px; color: var(--muted); font-weight: 700; padding: 0 12px; }
-    .nav-item {
-      border: 1px solid transparent;
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 14px;
-      cursor: pointer;
-      color: #334155;
-      transition: .15s;
-    }
-    .nav-item:hover, .nav-item.active { background: var(--primary-soft); color: var(--primary); border-color: #c7d9ff; font-weight: 600; }
+        /* ==========================================================================
+           2. ТИПОГРАФИКА И УТИЛИТЫ
+           ========================================================================== */
+        h1 { font-size: 28px; font-weight: 700; color: var(--text-main); margin-bottom: 8px; letter-spacing: -0.5px; }
+        h2 { font-size: 20px; font-weight: 600; color: var(--text-main); margin-bottom: 16px; }
+        h3 { font-size: 16px; font-weight: 600; color: var(--text-main); margin-bottom: 12px; }
+        h4 { font-size: 14px; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px;}
+        p { color: var(--text-muted); line-height: 1.5; font-size: 14px; }
+        
+        .text-sm { font-size: 12px; }
+        .text-md { font-size: 14px; }
+        .text-lg { font-size: 18px; }
+        .text-xl { font-size: 24px; font-weight: 700; }
+        .text-bold { font-weight: 600; }
+        
+        .text-primary { color: var(--primary-blue); }
+        .text-success { color: var(--success); }
+        .text-danger { color: var(--danger); }
+        .text-warning { color: var(--warning); }
+        .text-muted { color: var(--text-muted); }
+        
+        .flex { display: flex; }
+        .flex-col { display: flex; flex-direction: column; }
+        .items-center { align-items: center; }
+        .items-start { align-items: flex-start; }
+        .justify-between { justify-content: space-between; }
+        .justify-center { justify-content: center; }
+        .gap-2 { gap: 8px; }
+        .gap-3 { gap: 12px; }
+        .gap-4 { gap: 16px; }
+        .gap-6 { gap: 24px; }
+        
+        .mt-2 { margin-top: 8px; }
+        .mt-4 { margin-top: 16px; }
+        .mt-6 { margin-top: 24px; }
+        .mt-8 { margin-top: 32px; }
+        .mb-2 { margin-bottom: 8px; }
+        .mb-4 { margin-bottom: 16px; }
+        .mb-6 { margin-bottom: 24px; }
+        
+        .p-4 { padding: 16px; }
+        .p-6 { padding: 24px; }
 
-    .workspace-user {
-      margin-top: auto;
-      background: #f8fbff;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 13px;
-    }
+        .w-full { width: 100%; }
+        .grid { display: grid; }
+        .grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+        .grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+        .grid-cols-4 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+        
+        .text-truncate { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .main { overflow: auto; padding: 20px; }
+        /* ==========================================================================
+           3. КНОПКИ, ФОРМЫ, БЕЙДЖИ
+           ========================================================================== */
+        .btn { 
+            padding: 10px 18px; border-radius: var(--radius-md); border: none; font-weight: 500; 
+            cursor: pointer; font-size: 14px; display: inline-flex; align-items: center; justify-content: center;
+            gap: 8px; transition: var(--transition-fast); text-decoration: none;
+        }
+        .btn:active { transform: scale(0.98); }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+        
+        .btn-primary { background: var(--primary-blue); color: white; box-shadow: 0 2px 4px rgba(37,99,235,0.2); }
+        .btn-primary:hover { background: var(--primary-hover); }
+        .btn-outline { border: 1px solid var(--border-color); background: white; color: var(--text-main); }
+        .btn-outline:hover { border-color: var(--primary-blue); color: var(--primary-blue); background: var(--primary-light); }
+        .btn-ghost { background: transparent; color: var(--text-muted); }
+        .btn-ghost:hover { background: var(--border-light); color: var(--text-main); }
+        .btn-danger { background: var(--danger-light); color: var(--danger); }
+        .btn-danger:hover { background: var(--danger); color: white; }
 
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 14px;
-      border-radius: var(--radius);
-      border: 1px solid var(--line);
-      background: var(--surface);
-      box-shadow: var(--shadow);
-      margin-bottom: 16px;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
+        .form-group { margin-bottom: 20px; }
+        .form-label { display: block; font-size: 13px; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px; }
+        .form-control { 
+            width: 100%; padding: 12px 14px; border: 1px solid var(--border-color); 
+            border-radius: var(--radius-md); font-size: 14px; color: var(--text-main);
+            transition: var(--transition-fast); background: var(--surface-color);
+        }
+        .form-control:focus { outline: none; border-color: var(--primary-blue); box-shadow: 0 0 0 3px var(--primary-light); }
+        textarea.form-control { resize: vertical; min-height: 100px; }
+        .help-text { font-size: 12px; color: var(--text-muted); margin-top: 6px; display: block; }
 
-    .chip { display: inline-flex; align-items: center; border-radius: 999px; padding: 4px 10px; background: #eef2ff; color: #1d4ed8; font-size: 12px; font-weight: 600; }
+        .switch { position: relative; display: inline-block; width: 44px; height: 24px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #cbd5e1; transition: .4s; border-radius: 24px; }
+        .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; box-shadow: var(--shadow-sm); }
+        input:checked + .slider { background-color: var(--success); }
+        input:checked + .slider:before { transform: translateX(20px); }
 
-    .tab { display: none; }
-    .tab.active { display: block; }
+        .badge { padding: 4px 10px; border-radius: var(--radius-full); font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;}
+        .badge-blue { background: var(--primary-light); color: var(--primary-blue); border: 1px solid var(--primary-border); }
+        .badge-success { background: var(--success-light); color: var(--success); }
+        .badge-warning { background: var(--warning-light); color: #b45309; }
+        .badge-danger { background: var(--danger-light); color: var(--danger); }
+        .badge-purple { background: var(--purple-light); color: var(--purple); }
+        .badge-gray { background: var(--bg-color); color: var(--text-muted); border: 1px solid var(--border-color); }
 
-    .title { margin: 0 0 8px; font-size: 28px; }
-    .subtitle { margin: 0 0 18px; color: var(--muted); }
+        .card { background: var(--surface-color); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-sm); }
+        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid var(--border-light); padding-bottom: 16px; }
+        .card-title { font-size: 16px; font-weight: 600; margin: 0; }
 
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 16px;
-      margin-bottom: 12px;
-    }
+        /* ==========================================================================
+           4. САЙДБАР (ГЛОБАЛЬНАЯ НАВИГАЦИЯ)
+           ========================================================================== */
+        .sidebar { 
+            width: 290px; background: var(--sidebar-bg); border-right: 1px solid var(--border-color); 
+            display: flex; flex-direction: column; z-index: 10; box-shadow: 2px 0 10px rgba(0,0,0,0.02); flex-shrink: 0;
+        }
+        
+        .sidebar-header { padding: 24px 20px 16px; display: flex; align-items: center; gap: 12px; }
+        
+        .logo-icon {
+            width: 32px; height: 32px; background: linear-gradient(135deg, var(--primary-blue), #60a5fa); 
+            border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white;
+            font-size: 14px; box-shadow: 0 2px 8px rgba(37,99,235,0.3);
+        }
+        .logo-text { font-size: 18px; font-weight: 800; color: var(--text-main); letter-spacing: -0.5px; }
 
-    .grid { display: grid; gap: 12px; }
-    .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .project-context-wrapper {
+            background: var(--project-panel-bg); margin: 0 12px 20px; border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color); padding: 16px 12px; box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+        }
 
-    select, input, textarea, button {
-      font: inherit;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      padding: 10px 12px;
-      background: #fff;
-    }
-    button { cursor: pointer; font-weight: 600; }
-    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
-    .btn-outline { background: #fff; color: var(--primary); }
+        .project-selector { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px dashed var(--border-color); }
+        .project-label { font-size: 11px; text-transform: uppercase; color: var(--text-muted); font-weight: 700; letter-spacing: 0.8px; padding-left: 4px;}
+        
+        .project-dropdown {
+            appearance: none;
+            background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat right 12px center;
+            border: 1px solid var(--border-color); padding: 10px 32px 10px 12px; border-radius: var(--radius-md);
+            font-weight: 600; font-size: 14px; cursor: pointer; width: 100%; color: var(--primary-blue); box-shadow: var(--shadow-sm);
+        }
 
-    .subtabs { display: inline-flex; gap: 6px; background: #e8eef8; padding: 4px; border-radius: 10px; }
-    .subtab { border: none; background: transparent; color: #334155; }
-    .subtab.active { background: #fff; color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+        .nav-item { 
+            padding: 10px 12px; border-radius: 8px; cursor: pointer; color: var(--text-secondary); 
+            font-weight: 500; font-size: 14px; transition: var(--transition-fast); display: flex; align-items: center; gap: 12px; margin-bottom: 4px; 
+        }
+        .nav-item i { width: 16px; text-align: center; color: var(--text-muted); transition: var(--transition-fast); }
+        .nav-item:hover { background: white; color: var(--primary-blue); box-shadow: var(--shadow-sm); }
+        .nav-item:hover i { color: var(--primary-blue); }
+        
+        .nav-item.active { background: var(--primary-blue); color: white; font-weight: 600; box-shadow: 0 4px 12px rgba(37,99,235,0.25); }
+        .nav-item.active i { color: white; }
 
-    .project-card {
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 14px;
-      background: #fff;
-      cursor: pointer;
-      transition: .15s;
-    }
-    .project-card:hover { border-color: #a9c3ff; transform: translateY(-1px); }
-    .project-card.active { border-color: var(--primary); background: #f6f9ff; }
+        .workspace-context { padding: 0 24px; flex: 1; overflow-y: auto;}
 
-    .list-item {
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 12px;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      align-items: center;
-      margin-bottom: 10px;
-      background: #fff;
-    }
+        .workspace-footer { 
+            margin-top: auto; padding: 20px 24px; border-top: 1px solid var(--border-color); background: var(--surface-color);
+        }
 
-    .kpi { font-size: 24px; font-weight: 700; }
-    .muted { color: var(--muted); font-size: 13px; }
+        .user-profile-card {
+            display: flex; align-items: center; gap: 12px; padding: 8px 0; cursor: pointer; border-radius: var(--radius-md); transition: var(--transition-fast);
+        }
+        .user-profile-card:hover { background: var(--bg-color); padding: 8px; margin: 0 -8px; }
+        
+        .avatar {
+            width: 36px; height: 36px; border-radius: 10px; background: var(--primary-light); color: var(--primary-blue);
+            display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; border: 1px solid var(--primary-border);
+        }
+        .avatar-lg { width: 80px; height: 80px; font-size: 32px; border-radius: 20px; }
 
-    .kanban {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(280px, 1fr));
-      gap: 12px;
-      align-items: start;
-    }
+        /* ==========================================================================
+           5. ОСНОВНОЙ КОНТЕНТ
+           ========================================================================== */
+        .main-content { 
+            flex: 1; padding: 40px 56px; overflow-y: auto; position: relative; background: var(--bg-color);
+        }
+        
+        .tab-content { display: none; animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        .tab-content.active { display: block; }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-    .kanban-col {
-      background: #edf2fb;
-      border: 1px solid #d5dfef;
-      border-radius: 12px;
-      padding: 10px;
-      min-height: 260px;
-      transition: .15s;
-    }
-    .kanban-col.drag-over { border-color: var(--primary); background: #e6efff; }
+        .page-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--border-color); }
 
-    .lead-card {
-      background: #fff;
-      border: 1px solid var(--line);
-      border-left: 4px solid var(--primary);
-      border-radius: 10px;
-      padding: 10px;
-      margin-bottom: 8px;
-      cursor: grab;
-    }
-    .lead-card.dragging { opacity: .45; }
+        /* ==========================================================================
+           6. АНАЛИТИКА, КАНАЛЫ, ЭКСПЕРТ МОД И ПР.
+           ========================================================================== */
+        .analytics-grid, .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin-bottom: 32px; }
+        
+        .stat-card { background: var(--surface-color); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-sm); position: relative; overflow: hidden; }
+        .stat-card::after { content: ''; position: absolute; top: 0; right: 0; width: 100px; height: 100px; background: linear-gradient(135deg, transparent, var(--primary-light)); border-radius: 0 0 0 100%; opacity: 0.5; z-index: 0; pointer-events: none;}
+        .stat-icon { position: absolute; top: 24px; right: 24px; width: 40px; height: 40px; border-radius: 10px; background: var(--primary-light); color: var(--primary-blue); display: flex; align-items: center; justify-content: center; font-size: 18px; z-index: 1;}
+        .stat-value { font-size: 32px; font-weight: 700; color: var(--text-main); margin: 8px 0; z-index: 1; position: relative;}
+        
+        .dashboard-row { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; margin-bottom: 24px; }
+        @media (max-width: 1200px) { .dashboard-row { grid-template-columns: 1fr; } }
+        
+        .chart-container { height: 250px; display: flex; align-items: flex-end; gap: 12px; padding-top: 20px; position: relative; border-bottom: 1px solid var(--border-color); border-left: 1px solid var(--border-color); padding-left: 10px;}
+        .chart-bar-group { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; position: relative; cursor: pointer;}
+        .chart-bar { width: 100%; max-width: 40px; background: var(--primary-blue); border-radius: 4px 4px 0 0; transition: 0.3s; position: relative;}
+        .chart-bar:hover { background: var(--primary-hover); transform: scaleY(1.02); }
+        .chart-label { margin-top: 10px; font-size: 12px; color: var(--text-muted); }
+        .chart-tooltip { position: absolute; top: -30px; background: #1e293b; color: white; padding: 4px 8px; border-radius: 4px; font-size: 12px; opacity: 0; transition: 0.2s; pointer-events: none; white-space: nowrap;}
+        .chart-bar-group:hover .chart-tooltip { opacity: 1; transform: translateY(-5px); }
 
-    .log { border-left: 3px solid var(--primary); background: #f8fbff; border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; font-size: 13px; }
+        .activity-feed { display: flex; flex-direction: column; gap: 16px; }
+        .activity-item { display: flex; gap: 16px; align-items: flex-start; padding-bottom: 16px; border-bottom: 1px solid var(--border-light); }
+        .activity-item:last-child { border-bottom: none; padding-bottom: 0; }
+        .activity-dot { width: 32px; height: 32px; border-radius: 50%; background: var(--primary-light); color: var(--primary-blue); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 12px;}
+        .activity-content { flex: 1; }
+        .activity-time { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
 
-    .modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(2,6,23,.56);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 100;
-      padding: 24px;
-    }
-    .modal.active { display: flex; }
-    .modal-content {
-      width: min(1100px, 96vw);
-      height: min(90vh, 860px);
-      background: #fff;
-      border-radius: 16px;
-      padding: 18px;
-      overflow: auto;
-    }
+        /* Каналы */
+        .channel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+        .channel-card { background: var(--surface-color); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 20px; display: flex; flex-direction: column; gap: 16px; transition: var(--transition-normal); position: relative; overflow: hidden; }
+        .channel-card:hover { border-color: var(--primary-border); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+        .channel-header { display: flex; align-items: flex-start; justify-content: space-between; }
+        .channel-info { display: flex; align-items: center; gap: 14px; }
+        .icon-box { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
+        .icon-tg { background: #e0f2fe; color: #0ea5e9; }
+        .icon-vk { background: #eff6ff; color: #2563eb; }
+        .icon-wa { background: #dcfce7; color: #22c55e; }
+        .channel-title { font-weight: 600; font-size: 15px; color: var(--text-main); line-height: 1.3; margin-bottom: 4px; }
+        .channel-meta { display: flex; gap: 12px; font-size: 12px; color: var(--text-muted); }
+        .channel-footer { padding-top: 16px; border-top: 1px solid var(--border-light); display: flex; justify-content: space-between; align-items: center; }
+        
+        .add-channel-panel { background: var(--surface-color); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 32px; margin-top: 40px; box-shadow: var(--shadow-sm); }
+        .platform-select { display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
+        .platform-btn { flex: 1; min-width: 120px; padding: 14px; border: 1px solid var(--border-color); border-radius: var(--radius-md); text-align: center; cursor: pointer; transition: var(--transition-fast); font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--bg-color); color: var(--text-secondary); }
+        .platform-btn:hover { border-color: var(--primary-border); }
+        .platform-btn.active { border-color: var(--primary-blue); background: var(--primary-light); color: var(--primary-blue); box-shadow: inset 0 0 0 1px var(--primary-blue); }
+        .search-wrapper { position: relative; flex: 1; }
+        .search-wrapper i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+        .search-wrapper input { padding-left: 44px; height: 48px; }
+        .suggested-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+        .tag-btn { background: var(--bg-color); border: 1px solid var(--border-color); padding: 6px 12px; border-radius: 20px; font-size: 12px; cursor: pointer; transition: 0.2s; color: var(--text-secondary); }
+        .tag-btn:hover { background: var(--primary-light); border-color: var(--primary-border); color: var(--primary-blue); }
 
-    .timeline { border-left: 2px solid var(--line); padding-left: 10px; margin-left: 8px; }
-    .timeline > div { margin-bottom: 10px; }
+        /* Режим эксперта и ИИ */
+        .settings-layout-form { display: grid; grid-template-columns: 2fr 1fr; gap: 32px; }
+        @media (max-width: 1100px) { .settings-layout-form { grid-template-columns: 1fr; } }
+        .form-card { background: var(--surface-color); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 32px; box-shadow: var(--shadow-sm); }
+        .info-panel { background: var(--primary-light); border: 1px solid var(--primary-border); border-radius: var(--radius-lg); padding: 24px; position: sticky; top: 40px; }
+        
+        .ai-chat-bubble { background: white; padding: 16px; border-radius: 16px 16px 16px 4px; box-shadow: var(--shadow-sm); margin-bottom: 20px; border: 1px solid var(--primary-border); position: relative; }
+        .ai-chat-bubble::before { content: ''; position: absolute; bottom: -1px; left: -10px; border-width: 10px 10px 0 0; border-style: solid; border-color: white transparent transparent transparent; }
 
-    @media (max-width: 1100px) {
-      body { grid-template-columns: 1fr; }
-      .sidebar { display: none; }
-      .grid.two, .grid.three, .kanban { grid-template-columns: 1fr; }
-    }
-  </style>
+        /* ==========================================================================
+           7. ТАБЛИЦЫ И ИНТЕГРАЦИИ (КОМАНДА / БИЛЛИНГ)
+           ========================================================================== */
+        .data-table { width: 100%; border-collapse: collapse; }
+        .data-table th { text-align: left; padding: 16px; font-size: 12px; text-transform: uppercase; color: var(--text-muted); font-weight: 600; border-bottom: 1px solid var(--border-color); background: var(--bg-color); }
+        .data-table td { padding: 16px; border-bottom: 1px solid var(--border-light); font-size: 14px; vertical-align: middle; }
+        .data-table tr:hover td { background: #f8fafc; }
+        .data-table tr:last-child td { border-bottom: none; }
+        .user-cell { display: flex; align-items: center; gap: 12px; }
+
+        .integrations-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+        .integration-card { background: var(--surface-color); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 24px; display: flex; flex-direction: column; height: 100%; transition: var(--transition-normal); }
+        .integration-card:hover { border-color: var(--primary-border); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+        .integration-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+        .integration-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+        .icon-n8n { background: #fee2e2; color: #ef4444; }
+        .icon-buildin { background: #e0e7ff; color: #4f46e5; }
+        .icon-younote { background: #fef3c7; color: #f59e0b; }
+        .icon-getcourse { background: #d1fae5; color: #10b981; }
+        .icon-amocrm { background: #e0f2fe; color: #0284c7; }
+        .integration-desc { color: var(--text-muted); font-size: 13px; line-height: 1.5; flex: 1; margin-bottom: 20px;}
+        .integration-footer { border-top: 1px solid var(--border-light); padding-top: 16px; display: flex; justify-content: space-between; align-items: center; }
+
+        .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 40px; }
+        @media (max-width: 1100px) { .pricing-grid { grid-template-columns: 1fr; } }
+        .pricing-card { background: var(--surface-color); border: 1px solid var(--border-color); border-radius: var(--radius-xl); padding: 32px; display: flex; flex-direction: column; position: relative; overflow: hidden;}
+        .pricing-card.popular { border: 2px solid var(--primary-blue); box-shadow: var(--shadow-md); transform: scale(1.02); }
+        .pricing-badge { position: absolute; top: 16px; right: 16px; background: var(--primary-light); color: var(--primary-blue); font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 20px; }
+        .price-wrap { margin: 24px 0; }
+        .price { font-size: 40px; font-weight: 800; color: var(--text-main); }
+        .price span { font-size: 16px; font-weight: 500; color: var(--text-muted); }
+        .pricing-features { list-style: none; margin-bottom: 32px; flex: 1; }
+        .pricing-features li { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; font-size: 14px; color: var(--text-secondary); }
+        .pricing-features i { color: var(--success); font-size: 16px; }
+        .pricing-features .disabled { color: var(--text-muted); text-decoration: line-through; }
+        .pricing-features .disabled i { color: #cbd5e1; }
+
+        /* ==========================================================================
+           8. НАСТРОЙКИ ПОЛЬЗОВАТЕЛЯ
+           ========================================================================== */
+        .settings-layout-tabs { display: grid; grid-template-columns: 260px 1fr; gap: 40px; }
+        @media (max-width: 900px) { .settings-layout-tabs { grid-template-columns: 1fr; } }
+        .settings-nav { display: flex; flex-direction: column; gap: 8px; }
+        .set-nav-item { padding: 12px 16px; border-radius: var(--radius-md); font-weight: 500; color: var(--text-secondary); cursor: pointer; transition: 0.2s; border: 1px solid transparent; }
+        .set-nav-item:hover { background: var(--bg-color); }
+        .set-nav-item.active { background: var(--surface-color); border-color: var(--border-color); color: var(--primary-blue); box-shadow: var(--shadow-sm); }
+        .settings-section { display: none; animation: fadeIn 0.3s ease; }
+        .settings-section.active { display: block; }
+
+        /* ==========================================================================
+           9. КАНБАН ДОСКА (С Drag & Drop)
+           ========================================================================== */
+        .kanban-board { display: flex; gap: 24px; height: calc(100vh - 180px); min-height: 600px; overflow-x: auto; padding-bottom: 20px; }
+        .kanban-column { flex: 0 0 320px; background: var(--bg-color); border-radius: var(--radius-lg); display: flex; flex-direction: column; border: 1px solid var(--border-color); }
+        .kanban-header { padding: 16px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); }
+        .kanban-cards { padding: 12px; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; transition: background 0.2s; }
+        .lead-card { background: var(--surface-color); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 16px; box-shadow: var(--shadow-sm); cursor: grab; transition: var(--transition-fast); }
+        .lead-card:hover { border-color: var(--primary-border); box-shadow: var(--shadow-md); }
+        .lead-card:active { cursor: grabbing; opacity: 0.8; transform: scale(0.98); }
+        .lead-source { font-size: 11px; color: var(--text-muted); display: flex; align-items: center; gap: 6px; margin-bottom: 8px;}
+        .lead-text { font-size: 13px; color: var(--text-main); line-height: 1.4; margin-bottom: 12px; }
+        .lead-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-light); padding-top: 12px; }
+
+        /* ==========================================================================
+           10. МОДАЛЬНЫЕ ОКНА И ТОСТЫ
+           ========================================================================== */
+        .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(15, 23, 42, 0.6); display: none; align-items: center; justify-content: center; z-index: 1000; backdrop-filter: blur(4px); animation: fadeIn 0.2s ease; }
+        .modal-content { background: var(--surface-color); border-radius: var(--radius-lg); width: 100%; max-width: 500px; padding: 32px; box-shadow: var(--shadow-lg); position: relative; }
+        .modal-close { position: absolute; top: 20px; right: 20px; background: none; border: none; font-size: 20px; color: var(--text-muted); cursor: pointer; }
+        .modal-close:hover { color: var(--text-main); }
+        
+        #toast-container { position: fixed; bottom: 24px; right: 24px; z-index: 9999; display: flex; flex-direction: column; gap: 10px;}
+        .toast { background: #1e293b; color: #fff; padding: 14px 20px; border-radius: 8px; font-size: 14px; box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: 12px; animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        @keyframes slideOut { from { transform: translateX(0); opacity: 1; } to { transform: translateX(100%); opacity: 0; } }
+
+        /* Скроллбары */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
 </head>
 <body>
-  <aside class="sidebar">
-    <div class="logo">🚀 Lidogen</div>
 
-    <div>
-      <div class="section-title">Workspace</div>
-      <div class="nav-item active" data-tab="about">🏢 О проекте</div>
-      <div class="nav-item" data-tab="projects">📁 Проекты</div>
-      <div class="nav-item" data-tab="projectWorkspace">🧩 Рабочая зона проекта</div>
-      <div class="nav-item" data-tab="crm">📦 Интеграции</div>
-      <div class="nav-item" data-tab="billing">💳 Подписка</div>
-      <div class="nav-item" data-tab="settings">⚙️ Настройки/команда</div>
-    </div>
+    <div id="toast-container"></div>
 
-    <div class="workspace-user">
-      <div><strong>Арина</strong></div>
-      <div class="muted">Workspace Admin</div>
-    </div>
-  </aside>
-
-  <main class="main">
-    <div class="topbar">
-      <div>
-        <div class="muted">Активный проект</div>
-        <select id="projectSelect"></select>
-      </div>
-      <div>
-        <span class="chip" id="planChip"></span>
-      </div>
-      <div class="muted">Внутри проекта: База лидов, Дашборд и Inbox полностью изолированы по данным.</div>
-    </div>
-
-    <section id="about" class="tab active">
-      <h1 class="title">Lidogen: что это делает</h1>
-      <p class="subtitle">Мы находим лидов в нужных каналах, квалифицируем и передаём их вам — дальше вы обрабатываете их в своей системе (CRM/внутренний процесс).</p>
-      <div class="grid two">
-        <div class="panel">
-          <h3>Основной функционал</h3>
-          <ul>
-            <li>Сбор лидов из Telegram, VK и других каналов.</li>
-            <li>Квалификация по промпту и фильтрам проекта.</li>
-            <li>Передача в Inbox и интеграции без ручного копипаста.</li>
-          </ul>
-        </div>
-        <div class="panel">
-          <h3>Зачем бизнесу</h3>
-          <ul>
-            <li>Быстрее получаете «тёплые» контакты.</li>
-            <li>Проектная структура: каждый продукт/направление отдельно.</li>
-            <li>Прозрачная аналитика и контроль команды по тарифу.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section id="projects" class="tab">
-      <h1 class="title">Проекты</h1>
-      <p class="subtitle">Сначала создаёте/выбираете проект, потом внутри него ведёте лидоген, inbox и аналитику.</p>
-      <div class="panel" style="display:flex;gap:8px;align-items:center;">
-        <input id="newProjectInput" type="text" placeholder="Название нового проекта" />
-        <button class="btn-primary" id="addProjectBtn">Добавить проект</button>
-      </div>
-      <div id="projectsGrid" class="grid three"></div>
-    </section>
-
-    <section id="projectWorkspace" class="tab">
-      <h1 class="title" id="workspaceTitle"></h1>
-      <p class="subtitle">Вкладки ниже относятся только к выбранному проекту.</p>
-
-      <div class="subtabs" style="margin-bottom:12px;">
-        <button class="subtab active" data-psub="leadbase">База лидов</button>
-        <button class="subtab" data-psub="analytics">Дашборд</button>
-        <button class="subtab" data-psub="inbox">Inbox</button>
-      </div>
-
-      <div id="psub-leadbase" class="psub panel">
-        <div class="subtabs" style="margin-bottom:10px;">
-          <button class="subtab active" data-leadmode="setup">Настройка</button>
-          <button class="subtab" data-leadmode="expert">Режим эксперта</button>
-        </div>
-
-        <div id="leadmode-setup">
-          <label>Рекап-поле (промпт проекта)</label>
-          <textarea id="promptText" rows="4" placeholder="Опишите, каких лидов искать, по каким болям и сигналам."></textarea>
-          <div style="margin-top:10px;display:flex;gap:10px;align-items:center;">
-            <button class="btn-primary" id="generateConfigBtn">Сгенерировать настройку</button>
-            <span id="generatedInfo" class="muted">Пока настройка не сгенерирована.</span>
-          </div>
-        </div>
-
-        <div id="leadmode-expert" style="display:none;">
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-            <select id="platformSelect"><option>Telegram</option><option>VK</option></select>
-            <input id="chatSearch" type="text" placeholder="Поиск чатов" />
-            <button class="btn-outline" id="addTestDataBtn">Добавить тестовые данные</button>
-          </div>
-          <div id="chatResults"></div>
-        </div>
-      </div>
-
-      <div id="psub-analytics" class="psub" style="display:none;">
-        <div class="panel">
-          <div style="display:flex;gap:8px;margin-bottom:10px;">
-            <button id="dailyBtn" class="btn-primary">Ежедневная</button>
-            <button id="monthlyBtn" class="btn-outline">Ежемесячная</button>
-          </div>
-          <div id="kpiGrid" class="grid three"></div>
-        </div>
-        <div class="grid two">
-          <div class="panel"><h3>Динамика</h3><div id="seriesList"></div></div>
-          <div class="panel"><h3>Логи системы</h3><div id="logsList"></div></div>
-        </div>
-      </div>
-
-      <div id="psub-inbox" class="psub" style="display:none;">
-        <div class="panel">
-          <div class="kanban" id="kanbanBoard"></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="crm" class="tab">
-      <h1 class="title">Интеграции</h1>
-      <p class="subtitle">Оставили как просили: базовый раздел интеграций.</p>
-      <div class="grid three">
-        <div class="panel"><strong>amoCRM</strong><div class="muted">Подключено</div></div>
-        <div class="panel"><strong>Bitrix24</strong><div class="muted">Не подключено</div></div>
-        <div class="panel"><strong>Webhook API</strong><div class="muted">Активно</div></div>
-      </div>
-    </section>
-
-    <section id="billing" class="tab">
-      <h1 class="title">Подписка и лимиты</h1>
-      <p class="subtitle">Лимиты учитывают количество проектов, каналов на проект и сотрудников команды.</p>
-      <div id="planCards" class="grid three"></div>
-    </section>
-
-    <section id="settings" class="tab">
-      <h1 class="title">Настройки и команда</h1>
-      <div class="panel">
-        <div id="teamLimitInfo" class="muted"></div>
-        <button class="btn-outline" id="inviteBtn" style="margin-top:10px;">Пригласить менеджера</button>
-      </div>
-      <div class="panel" id="teamList"></div>
-    </section>
-  </main>
-
-  <div class="modal" id="leadModal">
-    <div class="modal-content" id="leadModalContent"></div>
-  </div>
-
-  <script>
-    const state = {
-      activeTab: 'about',
-      activeProjectId: 'p1',
-      projectSubtab: 'leadbase',
-      leadMode: 'setup',
-      analyticsMode: 'daily',
-      dragLeadId: null,
-      dragFromStage: null,
-      currentPlan: 'Demo (3 дня)',
-      plans: [
-        { name: 'Demo (3 дня)', price: '0 ₽', projects: 1, channels: 2, team: 2 },
-        { name: 'Pro', price: '19 900 ₽', projects: 5, channels: 10, team: 10 },
-        { name: 'Scale', price: '59 900 ₽', projects: 20, channels: 30, team: 50 },
-      ],
-      team: [
-        { name: 'Арина', role: 'Admin', projects: ['AI Sales Agency', 'LegalTech Leads'] },
-        { name: 'Никита', role: 'Sales Manager', projects: ['AI Sales Agency'] }
-      ],
-      projects: [
-        {
-          id: 'p1',
-          name: 'AI Sales Agency',
-          channels: ['Telegram', 'VK'],
-          prompt: '',
-          chats: [
-            { id: 'c1', name: '@sales_hub', platform: 'Telegram', members: 12400, enabled: true },
-            { id: 'c2', name: '@ai_for_biz', platform: 'Telegram', members: 9200, enabled: true },
-            { id: 'c3', name: 'vk.com/market_b2b', platform: 'VK', members: 16800, enabled: false }
-          ],
-          analytics: {
-            daily: { leads: 48, qualified: 17, conversion: '35%', series: [7,6,4,8,9,5,9] },
-            monthly: { leads: 1020, qualified: 340, conversion: '33%', series: [120,160,150,180,140,120,150] }
-          },
-          logs: [
-            '08:42 — Telegram синхронизация: +14 лидов',
-            '09:15 — Обновлён промпт v2.1',
-            '10:05 — Экспортировано в CRM: 6 карточек',
-            '11:22 — Канал @sales_hub: близко к лимиту сканирования'
-          ],
-          inbox: {
-            new: [
-              { id: 'l1', name: 'Игорь, EcomPro', source: 'Telegram', note: 'Нужна интеграция AI-бота в продажи', history: ['Спросил сроки внедрения'], actions: ['Назначен менеджер Арина'] }
-            ],
-            progress: [
-              { id: 'l2', name: 'Мария, Flux Agency', source: 'VK', note: 'Ищут подрядчика на лидоген B2B', history: ['Клиент прислал ТЗ'], actions: ['Поставлен follow-up'] }
-            ],
-            won: [
-              { id: 'l3', name: 'NDA Retail', source: 'Telegram', note: 'Подписали пилот на 3 месяца', history: ['Согласовали условия'], actions: ['Передано в CSM'] }
-            ]
-          }
-        },
-        {
-          id: 'p2',
-          name: 'LegalTech Leads',
-          channels: ['Telegram'],
-          prompt: '',
-          chats: [
-            { id: 'c4', name: '@legal_automation', platform: 'Telegram', members: 4300, enabled: true },
-            { id: 'c5', name: '@lawyers_network', platform: 'Telegram', members: 2800, enabled: false }
-          ],
-          analytics: {
-            daily: { leads: 19, qualified: 8, conversion: '42%', series: [2,3,1,4,2,3,4] },
-            monthly: { leads: 430, qualified: 162, conversion: '37%', series: [52,58,61,74,69,55,61] }
-          },
-          logs: [
-            '09:01 — Обновлён словарь стоп-слов',
-            '10:14 — Найдено 3 запроса с высоким intent',
-            '12:40 — Экспорт в CRM завершён'
-          ],
-          inbox: {
-            new: [{ id: 'l4', name: 'Юрий, LexCore', source: 'Telegram', note: 'Интерес к автоматизации intake-форм', history: ['Запросил кейсы'], actions: ['Отправлен one-pager'] }],
-            progress: [{ id: 'l5', name: 'Анна, Juris', source: 'Telegram', note: 'Смотрит тарифы и SLA', history: ['Обсудили security'], actions: ['Созвон на завтра'] }],
-            won: []
-          }
-        }
-      ]
-    };
-
-    const $ = (s) => document.querySelector(s);
-    const $$ = (s) => Array.from(document.querySelectorAll(s));
-
-    const getProject = () => state.projects.find(p => p.id === state.activeProjectId);
-
-    function renderTopbar() {
-      const select = $('#projectSelect');
-      select.innerHTML = state.projects.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
-      select.value = state.activeProjectId;
-      $('#planChip').textContent = `Тариф: ${state.currentPlan}`;
-    }
-
-    function switchMainTab(tab) {
-      state.activeTab = tab;
-      $$('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.tab === tab));
-      $$('.tab').forEach(t => t.classList.toggle('active', t.id === tab));
-      if (tab === 'projectWorkspace') renderProjectWorkspace();
-    }
-
-    function renderProjects() {
-      const p = getProject();
-      $('#projectsGrid').innerHTML = state.projects.map(project => `
-        <div class="project-card ${project.id === p.id ? 'active' : ''}" data-project-id="${project.id}">
-          <h3 style="margin:0 0 6px;">${project.name}</h3>
-          <div class="muted">Каналы: ${project.channels.join(', ')}</div>
-          <div class="muted">Чатов: ${project.chats.length}</div>
-          <div class="muted">Лидов в воронке: ${project.inbox.new.length + project.inbox.progress.length + project.inbox.won.length}</div>
-          <button class="btn-outline" data-open-workspace="${project.id}" style="margin-top:10px;">Открыть проект</button>
-        </div>
-      `).join('');
-    }
-
-    function renderProjectWorkspace() {
-      const p = getProject();
-      $('#workspaceTitle').textContent = `Проект: ${p.name}`;
-      $$('.subtab[data-psub]').forEach(btn => btn.classList.toggle('active', btn.dataset.psub === state.projectSubtab));
-      $$('.psub').forEach(el => el.style.display = el.id === `psub-${state.projectSubtab}` ? 'block' : 'none');
-
-      if (state.projectSubtab === 'leadbase') renderLeadbase();
-      if (state.projectSubtab === 'analytics') renderAnalytics();
-      if (state.projectSubtab === 'inbox') renderInbox();
-    }
-
-    function renderLeadbase() {
-      const p = getProject();
-      $('#promptText').value = p.prompt || '';
-      const setup = $('#leadmode-setup');
-      const expert = $('#leadmode-expert');
-      setup.style.display = state.leadMode === 'setup' ? 'block' : 'none';
-      expert.style.display = state.leadMode === 'expert' ? 'block' : 'none';
-      $$('.subtab[data-leadmode]').forEach(btn => btn.classList.toggle('active', btn.dataset.leadmode === state.leadMode));
-
-      renderChatsList($('#chatSearch').value || '');
-    }
-
-    function renderChatsList(search = '') {
-      const p = getProject();
-      const query = search.trim().toLowerCase();
-      const chats = p.chats.filter(c => c.name.toLowerCase().includes(query));
-      $('#chatResults').innerHTML = chats.map(chat => `
-        <div class="list-item">
-          <div>
-            <strong>${chat.name}</strong>
-            <div class="muted">${chat.platform} · ${chat.members.toLocaleString('ru-RU')} участников</div>
-          </div>
-          <label style="display:flex;align-items:center;gap:6px;">
-            <input type="checkbox" data-chat-id="${chat.id}" ${chat.enabled ? 'checked' : ''} />
-            включен
-          </label>
-        </div>
-      `).join('') || '<div class="muted">Чаты не найдены.</div>';
-    }
-
-    function renderAnalytics() {
-      const p = getProject();
-      const d = p.analytics[state.analyticsMode];
-      $('#kpiGrid').innerHTML = `
-        <div class="panel"><div class="muted">Найдено лидов</div><div class="kpi">${d.leads}</div></div>
-        <div class="panel"><div class="muted">Квалифицировано</div><div class="kpi">${d.qualified}</div></div>
-        <div class="panel"><div class="muted">Конверсия</div><div class="kpi">${d.conversion}</div></div>
-      `;
-      $('#seriesList').innerHTML = d.series.map((n, i) => `<div class="log">Период ${i + 1}: <strong>${n}</strong> лидов</div>`).join('');
-      $('#logsList').innerHTML = p.logs.map(l => `<div class="log">${l}</div>`).join('');
-      $('#dailyBtn').className = state.analyticsMode === 'daily' ? 'btn-primary' : 'btn-outline';
-      $('#monthlyBtn').className = state.analyticsMode === 'monthly' ? 'btn-primary' : 'btn-outline';
-    }
-
-    function renderInbox() {
-      const p = getProject();
-      const stages = [
-        { key: 'new', title: 'Новые' },
-        { key: 'progress', title: 'В работе' },
-        { key: 'won', title: 'Сделка' }
-      ];
-
-      $('#kanbanBoard').innerHTML = stages.map(stage => `
-        <div class="kanban-col" data-stage="${stage.key}">
-          <h3 style="margin:4px 0 10px;">${stage.title} (${p.inbox[stage.key].length})</h3>
-          ${p.inbox[stage.key].map(lead => `
-            <div class="lead-card" draggable="true" data-stage="${stage.key}" data-lead-id="${lead.id}">
-              <strong>${lead.name}</strong>
-              <div class="muted">${lead.source}</div>
-              <div>${lead.note}</div>
+    <div class="modal-overlay" id="suggestChannelModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('suggestChannelModal')"><i class="fa-solid fa-xmark"></i></button>
+            <h2 class="mb-2">Предложить новый канал</h2>
+            <p class="mb-6">Не нашли нужный чат в поиске? Отправьте ссылку, и мы добавим её в базу парсинга.</p>
+            <div class="form-group">
+                <label class="form-label">Ссылка на канал/чат</label>
+                <input type="text" class="form-control" placeholder="https://t.me/ai_ru" id="suggestInput">
             </div>
-          `).join('') || '<div class="muted">Пусто</div>'}
-        </div>
-      `).join('');
-    }
-
-    function openLeadModal(leadId) {
-      const p = getProject();
-      const all = [...p.inbox.new, ...p.inbox.progress, ...p.inbox.won];
-      const lead = all.find(x => x.id === leadId);
-      if (!lead) return;
-      $('#leadModalContent').innerHTML = `
-        <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start;">
-          <div>
-            <h2 style="margin:0 0 6px;">${lead.name}</h2>
-            <div class="muted">Проект: ${p.name} · Источник: ${lead.source}</div>
-          </div>
-          <button class="btn-outline" onclick="document.getElementById('leadModal').classList.remove('active')">Закрыть</button>
-        </div>
-        <div class="grid two" style="margin-top:12px;">
-          <div class="panel">
-            <h3>Диалог</h3>
-            <p><strong>Лид написал:</strong> ${lead.note}</p>
-            <p><strong>Наш ответ:</strong> Спасибо! Подготовили релевантный вариант подключения, готовы созвониться сегодня.</p>
-          </div>
-          <div class="panel">
-            <h3>История и действия</h3>
-            <div class="timeline">
-              ${lead.history.map(h => `<div>📝 ${h}</div>`).join('')}
-              ${lead.actions.map(a => `<div>✅ ${a}</div>`).join('')}
+            <div class="form-group">
+                <label class="form-label">Комментарий (опционально)</label>
+                <textarea class="form-control" placeholder="Почему этот канал важен для проекта?" rows="2"></textarea>
             </div>
-          </div>
+            <div class="flex justify-between items-center mt-6">
+                <button class="btn btn-ghost" onclick="closeModal('suggestChannelModal')">Отмена</button>
+                <button class="btn btn-primary" onclick="submitSuggestion()">Отправить заявку</button>
+            </div>
         </div>
-      `;
-      $('#leadModal').classList.add('active');
-    }
+    </div>
 
-    function moveLead(leadId, fromStage, toStage) {
-      if (fromStage === toStage) return;
-      const p = getProject();
-      const from = p.inbox[fromStage];
-      const to = p.inbox[toStage];
-      const idx = from.findIndex(l => l.id === leadId);
-      if (idx === -1) return;
-      const [item] = from.splice(idx, 1);
-      to.unshift(item);
-      renderInbox();
-    }
-
-    function renderBilling() {
-      const current = state.plans.find(p => p.name === state.currentPlan);
-      $('#planCards').innerHTML = state.plans.map(plan => `
-        <div class="panel" style="border:${plan.name === current.name ? '2px solid var(--primary)' : '1px solid var(--line)'};">
-          <h3>${plan.name}</h3>
-          <div class="kpi" style="font-size:22px;">${plan.price}</div>
-          <div class="muted">Проектов: ${plan.projects}</div>
-          <div class="muted">Каналов/проект: ${plan.channels}</div>
-          <div class="muted">Сотрудников: ${plan.team}</div>
+    <div class="modal-overlay" id="inviteModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('inviteModal')"><i class="fa-solid fa-xmark"></i></button>
+            <h2 class="mb-2">Пригласить участника</h2>
+            <p class="mb-6">Отправьте приглашение на email. Роль можно изменить позже.</p>
+            <div class="form-group">
+                <label class="form-label">Email сотрудника</label>
+                <input type="email" class="form-control" placeholder="colleague@oboymalab.com">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Роль в Workspace</label>
+                <select class="form-control">
+                    <option>Менеджер (Просмотр лидов)</option>
+                    <option>Интегратор (Настройка n8n, API)</option>
+                    <option>Администратор</option>
+                </select>
+            </div>
+            <div class="flex justify-end gap-3 mt-6">
+                <button class="btn btn-ghost" onclick="closeModal('inviteModal')">Отмена</button>
+                <button class="btn btn-primary" onclick="showToast('Приглашение отправлено'); closeModal('inviteModal')">Отправить</button>
+            </div>
         </div>
-      `).join('');
-    }
+    </div>
 
-    function renderTeam() {
-      const plan = state.plans.find(p => p.name === state.currentPlan);
-      $('#teamLimitInfo').textContent = `Текущий тариф: ${plan.name}. Использовано сотрудников: ${state.team.length}/${plan.team}.`;
-      $('#teamList').innerHTML = state.team.map(member => `
-        <div class="list-item">
-          <div>
-            <strong>${member.name}</strong>
-            <div class="muted">${member.role}</div>
-          </div>
-          <div class="muted">Проекты: ${member.projects.join(', ')}</div>
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-icon"><i class="fa-solid fa-bolt"></i></div>
+            <div class="logo-text">Oboyma Leads</div>
         </div>
-      `).join('');
-    }
 
-    function bindEvents() {
-      // Main tabs
-      $$('.nav-item').forEach(item => item.onclick = () => switchMainTab(item.dataset.tab));
+        <div class="project-context-wrapper">
+            <div class="project-selector">
+                <span class="project-label">Текущий проект</span>
+                <select class="project-dropdown" onchange="showToast('Проект изменен: ' + this.value, 'info')">
+                    <option>🚀 Внедрение ИИ</option>
+                    <option>🕵️‍♂️ Проект "Alibi" (СПБ)</option>
+                    <option>+ Создать проект</option>
+                </select>
+            </div>
 
-      // Project switcher
-      $('#projectSelect').onchange = (e) => {
-        state.activeProjectId = e.target.value;
-        renderProjects();
-        if (state.activeTab === 'projectWorkspace') renderProjectWorkspace();
-      };
+            <nav>
+                <div class="project-label mb-2">Операционка</div>
+                <div class="nav-item" data-tab="analytics">
+                    <i class="fa-solid fa-chart-pie"></i> Аналитика проекта
+                </div>
+                <div class="nav-item active" data-tab="inbox">
+                    <i class="fa-solid fa-inbox"></i> Входящие лиды
+                </div>
 
-      // Add project
-      $('#addProjectBtn').onclick = () => {
-        const input = $('#newProjectInput');
-        const name = input.value.trim();
-        if (!name) return;
-        const newProject = {
-          id: `p${Date.now()}`,
-          name,
-          channels: ['Telegram'],
-          prompt: '',
-          chats: [{ id: `c${Date.now()}`, name: '@new_channel', platform: 'Telegram', members: 1000, enabled: true }],
-          analytics: {
-            daily: { leads: 0, qualified: 0, conversion: '0%', series: [0,0,0,0,0,0,0] },
-            monthly: { leads: 0, qualified: 0, conversion: '0%', series: [0,0,0,0,0,0,0] }
-          },
-          logs: ['Проект создан. Подключите каналы.'],
-          inbox: { new: [], progress: [], won: [] }
-        };
-        state.projects.push(newProject);
-        state.activeProjectId = newProject.id;
-        input.value = '';
-        renderTopbar();
-        renderProjects();
-        switchMainTab('projectWorkspace');
-      };
+                <div class="project-label mb-2 mt-4">Парсинг и ИИ</div>
+                <div class="nav-item" data-tab="channels">
+                    <i class="fa-solid fa-satellite-dish"></i> Каналы (Источники)
+                </div>
+                <div class="nav-item" data-tab="ai-setup">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> AI Генерация (Лидочка)
+                </div>
+                <div class="nav-item" data-tab="expert-mode">
+                    <i class="fa-solid fa-sliders"></i> Режим эксперта (Ручной)
+                </div>
+            </nav>
+        </div>
 
-      // Open project buttons + project card click
-      document.body.addEventListener('click', (e) => {
-        const projectCard = e.target.closest('[data-project-id]');
-        if (projectCard && !e.target.closest('button')) {
-          state.activeProjectId = projectCard.dataset.projectId;
-          renderTopbar();
-          renderProjects();
-          return;
-        }
+        <div class="workspace-context">
+            <div class="project-label mb-2 mt-2">Workspace Oboyma Lab</div>
+            <div class="nav-item" data-tab="integrations">
+                <i class="fa-solid fa-plug"></i> Интеграции (n8n, CRM)
+            </div>
+            <div class="nav-item" data-tab="team">
+                <i class="fa-solid fa-users"></i> Команда
+            </div>
+            <div class="nav-item" data-tab="billing">
+                <i class="fa-solid fa-credit-card"></i> Тарифы и оплата
+            </div>
+        </div>
 
-        const openBtn = e.target.closest('[data-open-workspace]');
-        if (openBtn) {
-          state.activeProjectId = openBtn.dataset.openWorkspace;
-          renderTopbar();
-          renderProjects();
-          switchMainTab('projectWorkspace');
-          return;
-        }
+        <div class="workspace-footer">
+            <div class="user-profile-card" data-tab="user-settings">
+                <div class="avatar">А</div>
+                <div style="flex: 1; overflow: hidden;">
+                    <div class="text-bold text-md text-truncate">Арина</div>
+                    <div class="text-sm text-muted text-truncate">Oboyma Lab • AI Pro</div>
+                </div>
+                <i class="fa-solid fa-gear text-muted"></i>
+            </div>
+        </div>
+    </div>
 
-        const subtab = e.target.closest('.subtab[data-psub]');
-        if (subtab) {
-          state.projectSubtab = subtab.dataset.psub;
-          renderProjectWorkspace();
-          return;
-        }
+    <div class="main-content">
+        
+        <div id="analytics" class="tab-content">
+            <div class="page-header">
+                <div>
+                    <h1>Аналитика: Внедрение ИИ</h1>
+                    <p>Статистика сбора лидов, конверсии и работа парсеров.</p>
+                </div>
+                <div class="flex gap-3">
+                    <select class="form-control" style="width: auto; height: 40px; padding: 8px 12px;">
+                        <option>За 30 дней</option>
+                        <option>За 7 дней</option>
+                    </select>
+                    <button class="btn btn-outline"><i class="fa-solid fa-download"></i> Отчет</button>
+                </div>
+            </div>
 
-        const leadMode = e.target.closest('.subtab[data-leadmode]');
-        if (leadMode) {
-          state.leadMode = leadMode.dataset.leadmode;
-          renderLeadbase();
-          return;
-        }
+            <div class="analytics-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-eye"></i></div>
+                    <div class="text-sm text-muted text-bold text-transform-uppercase">Проанализировано</div>
+                    <div class="stat-value">124k</div>
+                    <div class="text-sm text-success"><i class="fa-solid fa-arrow-up"></i> 12% к прошлому месяцу</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:#e0e7ff; color:#4f46e5;"><i class="fa-solid fa-filter"></i></div>
+                    <div class="text-sm text-muted text-bold text-transform-uppercase">Найдено совпадений</div>
+                    <div class="stat-value">842</div>
+                    <div class="text-sm text-success"><i class="fa-solid fa-arrow-up"></i> 5% (работает ИИ-фильтр)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:#fef3c7; color:#f59e0b;"><i class="fa-solid fa-fire"></i></div>
+                    <div class="text-sm text-muted text-bold text-transform-uppercase">Горячих лидов</div>
+                    <div class="stat-value">46</div>
+                    <div class="text-sm text-success"><i class="fa-solid fa-arrow-up"></i> Конверсия 5.4%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:#d1fae5; color:#10b981;"><i class="fa-solid fa-check-double"></i></div>
+                    <div class="text-sm text-muted text-bold text-transform-uppercase">Передано в CRM</div>
+                    <div class="stat-value">31</div>
+                    <div class="text-sm text-muted">Через n8n webhook</div>
+                </div>
+            </div>
 
-        const leadCard = e.target.closest('.lead-card');
-        if (leadCard && !state.dragLeadId) {
-          openLeadModal(leadCard.dataset.leadId);
-        }
-      });
+            <div class="dashboard-row">
+                <div class="card">
+                    <h3 class="card-title">Динамика лидов по дням</h3>
+                    <div class="chart-container">
+                        <div class="chart-bar-group"><div class="chart-tooltip">12 лидов</div><div class="chart-bar" style="height: 30%;"></div><div class="chart-label">01.04</div></div>
+                        <div class="chart-bar-group"><div class="chart-tooltip">18 лидов</div><div class="chart-bar" style="height: 45%;"></div><div class="chart-label">02.04</div></div>
+                        <div class="chart-bar-group"><div class="chart-tooltip">8 лидов</div><div class="chart-bar" style="height: 20%;"></div><div class="chart-label">03.04</div></div>
+                        <div class="chart-bar-group"><div class="chart-tooltip">24 лидов</div><div class="chart-bar" style="height: 60%;"></div><div class="chart-label">04.04</div></div>
+                        <div class="chart-bar-group"><div class="chart-tooltip">35 лидов</div><div class="chart-bar" style="height: 85%;"></div><div class="chart-label">05.04</div></div>
+                        <div class="chart-bar-group"><div class="chart-tooltip">40 лидов</div><div class="chart-bar" style="height: 100%;"></div><div class="chart-label">06.04</div></div>
+                        <div class="chart-bar-group"><div class="chart-tooltip">28 лидов</div><div class="chart-bar" style="height: 70%;"></div><div class="chart-label">07.04</div></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">Журнал ИИ-парсера</h3>
+                    <div class="activity-feed">
+                        <div class="activity-item">
+                            <div class="activity-dot"><i class="fa-solid fa-robot"></i></div>
+                            <div class="activity-content">
+                                <div class="text-sm">ИИ отфильтровал <b>142</b> сообщения по стоп-слову "курсы".</div>
+                                <div class="activity-time">10 минут назад</div>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-dot" style="background:var(--success-light); color:var(--success);"><i class="fa-solid fa-bolt"></i></div>
+                            <div class="activity-content">
+                                <div class="text-sm">Найден горячий лид в канале <b>TG: B2B Sales</b>.</div>
+                                <div class="activity-time">45 минут назад</div>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-dot" style="background:var(--purple-light); color:var(--purple);"><i class="fa-solid fa-plug"></i></div>
+                            <div class="activity-content">
+                                <div class="text-sm">Webhook n8n успешно принял данные о лиде #421.</div>
+                                <div class="activity-time">2 часа назад</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-      // Lead base actions
-      $('#chatSearch').oninput = (e) => renderChatsList(e.target.value);
-      $('#generateConfigBtn').onclick = () => {
-        const p = getProject();
-        p.prompt = $('#promptText').value.trim();
-        $('#generatedInfo').textContent = p.prompt
-          ? `Сгенерировано: 12 ключей, 8 стоп-слов, ${new Date().toLocaleTimeString('ru-RU')}`
-          : 'Введите промпт перед генерацией.';
-      };
+        <div id="inbox" class="tab-content active">
+             <div class="page-header">
+                 <div>
+                     <h1>Входящие лиды</h1>
+                     <p>Перетаскивайте карточки по этапам воронки (Drag & Drop).</p>
+                 </div>
+                 <button class="btn btn-outline"><i class="fa-solid fa-download"></i> Экспорт в CSV</button>
+             </div>
 
-      $('#addTestDataBtn').onclick = () => {
-        const p = getProject();
-        const id = `c${Date.now()}`;
-        p.chats.unshift({
-          id,
-          name: `@test_${Math.floor(Math.random() * 1000)}`,
-          platform: $('#platformSelect').value,
-          members: 700 + Math.floor(Math.random() * 5000),
-          enabled: false
+             <div class="kanban-board">
+                 <div class="kanban-column" id="col-new" ondrop="drop(event)" ondragover="allowDrop(event)">
+                     <div class="kanban-header">
+                         <span>Новые совпадения</span>
+                         <span class="badge badge-blue">2</span>
+                     </div>
+                     <div class="kanban-cards">
+                         <div class="lead-card" draggable="true" ondragstart="drag(event)" id="lead1">
+                             <div class="lead-source">
+                                 <i class="fa-brands fa-telegram text-primary"></i> TG: B2B Sales & Marketing
+                                 <span style="margin-left:auto; color:var(--text-muted);">10 мин назад</span>
+                             </div>
+                             <div class="lead-text">
+                                 "Ребят, посоветуйте интеграторов ИИ в отдел продаж. Нужна связка с амоСРМ и автоматизация рутины менеджеров."
+                             </div>
+                             <div class="lead-footer">
+                                 <span class="badge badge-success">Совпадение 95%</span>
+                                 <button class="btn btn-primary" style="padding: 4px 10px; font-size:12px;">Ответить</button>
+                             </div>
+                         </div>
+                         <div class="lead-card" draggable="true" ondragstart="drag(event)" id="lead2">
+                             <div class="lead-source">
+                                 <i class="fa-brands fa-vk text-primary"></i> VK: Типичный Предприниматель
+                                 <span style="margin-left:auto; color:var(--text-muted);">1 час назад</span>
+                             </div>
+                             <div class="lead-text">
+                                 "Кто внедрял нейросети для генерации контента в агентстве? Поделитесь контактами спецов, есть запрос на консалт."
+                             </div>
+                             <div class="lead-footer">
+                                 <span class="badge badge-warning">Совпадение 70%</span>
+                                 <button class="btn btn-primary" style="padding: 4px 10px; font-size:12px;">Ответить</button>
+                             </div>
+                         </div>
+                     </div>
+                 </div>
+
+                 <div class="kanban-column" id="col-progress" ondrop="drop(event)" ondragover="allowDrop(event)">
+                     <div class="kanban-header">
+                         <span>Взят в работу</span>
+                         <span class="badge badge-gray">1</span>
+                     </div>
+                     <div class="kanban-cards">
+                         <div class="lead-card" draggable="true" ondragstart="drag(event)" id="lead3">
+                             <div class="lead-source">
+                                 <i class="fa-brands fa-telegram text-primary"></i> TG: AI News Chat
+                                 <span style="margin-left:auto; color:var(--text-muted);">Вчера</span>
+                             </div>
+                             <div class="lead-text">
+                                 "Ищу команду для внедрения n8n для автоматизации внутренних процессов компании."
+                             </div>
+                             <div class="lead-footer">
+                                 <span class="text-sm text-muted"><i class="fa-regular fa-user"></i> Маша общается</span>
+                             </div>
+                         </div>
+                     </div>
+                 </div>
+
+                 <div class="kanban-column" id="col-done" ondrop="drop(event)" ondragover="allowDrop(event)">
+                     <div class="kanban-header">
+                         <span>Квалифицирован (В CRM)</span>
+                         <span class="badge badge-success">0</span>
+                     </div>
+                     <div class="kanban-cards" style="justify-content: center; align-items: center; text-align: center; color: var(--text-muted); font-size: 13px;">
+                         <div style="padding: 40px 20px;">
+                             <i class="fa-solid fa-check-double" style="font-size: 24px; color: var(--border-color); margin-bottom: 10px; display:block;"></i>
+                             Перетащите сюда лиды,<br>которые переданы в n8n/CRM
+                         </div>
+                     </div>
+                 </div>
+             </div>
+        </div>
+
+        <div id="channels" class="tab-content">
+            <div class="page-header">
+                <div>
+                    <h1>Каналы и источники</h1>
+                    <p>Настройте, где именно система должна искать целевые запросы для этого проекта.</p>
+                </div>
+                <div class="badge badge-warning" style="font-size: 14px; padding: 6px 14px;">
+                    Лимит: 4 / 10 каналов
+                </div>
+            </div>
+
+            <div class="channel-section-title flex items-center justify-between mb-4">
+                <h2>Подключенные к проекту каналы</h2>
+                <button class="btn btn-outline" onclick="document.getElementById('add-channel-section').scrollIntoView({behavior:'smooth'})">
+                    <i class="fa-solid fa-plus"></i> Добавить еще
+                </button>
+            </div>
+
+            <div class="channel-grid">
+                <div class="channel-card">
+                    <div class="channel-header">
+                        <div class="channel-info">
+                            <div class="icon-box icon-tg"><i class="fa-brands fa-telegram"></i></div>
+                            <div>
+                                <div class="channel-title">B2B Sales & Marketing</div>
+                                <div class="channel-meta">
+                                    <span><i class="fa-solid fa-users"></i> 15 200</span>
+                                    <span><i class="fa-solid fa-message"></i> ~300/день</span>
+                                </div>
+                            </div>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked onchange="showToast('Статус канала изменен', 'success')">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="channel-footer">
+                        <span class="badge badge-success">Активен</span>
+                        <button class="btn btn-ghost" style="padding: 4px 8px;"><i class="fa-solid fa-ellipsis"></i></button>
+                    </div>
+                </div>
+
+                <div class="channel-card">
+                    <div class="channel-header">
+                        <div class="channel-info">
+                            <div class="icon-box icon-vk"><i class="fa-brands fa-vk"></i></div>
+                            <div>
+                                <div class="channel-title">Типичный Предприниматель</div>
+                                <div class="channel-meta">
+                                    <span><i class="fa-solid fa-users"></i> 120 000</span>
+                                    <span><i class="fa-solid fa-message"></i> ~50/день</span>
+                                </div>
+                            </div>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked onchange="showToast('Статус канала изменен', 'success')">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="channel-footer">
+                        <span class="badge badge-success">Активен</span>
+                        <button class="btn btn-ghost" style="padding: 4px 8px;"><i class="fa-solid fa-ellipsis"></i></button>
+                    </div>
+                </div>
+
+                <div class="channel-card">
+                    <div class="channel-header">
+                        <div class="channel-info">
+                            <div class="icon-box icon-tg"><i class="fa-brands fa-telegram"></i></div>
+                            <div>
+                                <div class="channel-title">No-code RU Community</div>
+                                <div class="channel-meta">
+                                    <span><i class="fa-solid fa-users"></i> 8 400</span>
+                                    <span><i class="fa-solid fa-message"></i> ~120/день</span>
+                                </div>
+                            </div>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" onchange="showToast('Статус канала изменен', 'warning')">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="channel-footer">
+                        <span class="badge badge-gray">Пауза</span>
+                        <button class="btn btn-ghost" style="padding: 4px 8px;"><i class="fa-solid fa-ellipsis"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="add-channel-section" class="add-channel-panel">
+                <h2>Найти и добавить новые каналы</h2>
+                <p class="mb-6">Ищите среди базы проверенных площадок платформы или добавьте свою ссылку.</p>
+
+                <div class="platform-select">
+                    <div class="platform-btn active"><i class="fa-brands fa-telegram"></i> Telegram</div>
+                    <div class="platform-btn"><i class="fa-brands fa-vk"></i> VKontakte</div>
+                    <div class="platform-btn" style="opacity: 0.5; cursor: not-allowed;"><i class="fa-solid fa-cube"></i> Avito (Скоро)</div>
+                </div>
+
+                <div class="flex gap-4 items-center">
+                    <div class="search-wrapper">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" class="form-control" placeholder="Поиск по названию (например: AI, Автоматизация)...">
+                    </div>
+                    <button class="btn btn-primary" style="height: 48px; padding: 0 24px;" onclick="searchChannels()">Искать в базе</button>
+                </div>
+                
+                <div class="suggested-tags">
+                    <span class="text-sm text-muted mt-1 mr-2">Популярное для вас:</span>
+                    <span class="tag-btn">🤖 AI News</span>
+                    <span class="tag-btn">🛠 Автоматизация</span>
+                    <span class="tag-btn">💼 Клубы основателей</span>
+                </div>
+
+                <div id="search-results" style="display:none; margin-top: 24px; border-top: 1px solid var(--border-color); padding-top: 24px;">
+                    <h3 class="mb-4">Найдено в базе платформы:</h3>
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; border: 1px solid var(--border-color); border-radius: var(--radius-md); margin-bottom: 12px;">
+                        <div class="flex items-center gap-3">
+                            <div class="icon-box icon-tg" style="width:36px; height:36px; font-size:18px;"><i class="fa-brands fa-telegram"></i></div>
+                            <div>
+                                <div class="text-bold text-sm">Нейросети для бизнеса</div>
+                                <div class="text-xs text-muted">22 000 подписчиков</div>
+                            </div>
+                        </div>
+                        <button class="btn btn-outline" style="font-size: 12px; padding: 6px 12px;" onclick="addFoundChannel(this)">+ Добавить в проект</button>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center mt-6 p-4" style="background: var(--bg-color); border-radius: var(--radius-md);">
+                    <div class="flex gap-3 items-center">
+                        <div style="color: var(--text-muted); font-size: 20px;"><i class="fa-solid fa-circle-question"></i></div>
+                        <div>
+                            <div class="text-bold text-sm">Нужного канала нет в поиске?</div>
+                            <div class="text-xs text-muted">Предложите ссылку, и мы подключим парсинг этого чата/группы.</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="openModal('suggestChannelModal')">Предложить свой канал</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="ai-setup" class="tab-content">
+            <div class="page-header">
+                <div>
+                    <h1>AI Генерация настроек</h1>
+                    <p>Расскажите своими словами, кого вы ищете. Ассистент «Лидочка» сама создаст фильтры.</p>
+                </div>
+            </div>
+
+            <div class="settings-layout-form">
+                <div class="form-card" style="display: flex; flex-direction: column; min-height: 500px;">
+                    <div style="flex: 1; padding: 20px; background: var(--bg-color); border-radius: var(--radius-md); margin-bottom: 20px; overflow-y: auto;">
+                        
+                        <div class="flex gap-4 items-start mb-6">
+                            <div class="avatar" style="background: linear-gradient(135deg, #a855f7, var(--primary-blue)); color: white;">Л</div>
+                            <div class="ai-chat-bubble" style="margin-bottom: 0;">
+                                <div class="text-bold mb-1">Ассистент Лидочка</div>
+                                <div class="text-sm">Привет, Арина! Я помогу настроить проект <b>«Внедрение ИИ»</b>. Опиши: кто твой идеальный клиент и какую проблему мы решаем?</div>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4 items-start mb-6 flex-row-reverse">
+                            <div class="avatar">А</div>
+                            <div class="ai-chat-bubble" style="margin-bottom: 0; background: var(--primary-light); border-color: var(--primary-border); border-radius: 16px 16px 4px 16px;">
+                                <div class="text-sm">Ищем владельцев бизнеса, которые хотят внедрить ИИ в продажи или n8n. Отсекай тех, кто ищет курсы.</div>
+                                <div class="ai-chat-bubble::before" style="display:none;"></div> 
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4 items-start mb-2">
+                            <div class="avatar" style="background: linear-gradient(135deg, #a855f7, var(--primary-blue)); color: white;">Л</div>
+                            <div class="ai-chat-bubble" style="margin-bottom: 0; border-color: var(--success-light);">
+                                <div class="text-bold mb-1"><i class="fa-solid fa-check text-success"></i> Отлично, я сгенерировала правила:</div>
+                                <div class="text-sm mt-2">
+                                    <b>Позитивные триггеры:</b> автоматизация, внедрение n8n, ИИ для бизнеса.<br><br>
+                                    <b>Негативные триггеры:</b> обучение, курс, как пользоваться, бесплатно.
+                                </div>
+                                <button class="btn btn-outline mt-3 text-sm" style="padding: 6px 12px;" onclick="showToast('Фильтры применены')">Применить эти фильтры</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-3">
+                        <textarea class="form-control" rows="1" style="min-height: 48px; resize: none; overflow: hidden;" placeholder="Уточни детали..."></textarea>
+                        <button class="btn btn-primary" style="height: 48px; width: 48px; border-radius: var(--radius-md);"><i class="fa-solid fa-paper-plane"></i></button>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="info-panel" style="background: var(--bg-color); border-color: var(--border-color);">
+                        <h3>Как это работает?</h3>
+                        <p class="text-sm mb-4">Вы общаетесь с Лидочкой, а она переводит бизнес-цели в строгие инструкции для парсеров.</p>
+                        <ul class="text-sm text-muted" style="padding-left: 20px;">
+                            <li class="mb-2">Выявляет скрытые интенты.</li>
+                            <li class="mb-2">Пополняет словарь стоп-слов.</li>
+                            <li>Учитывает контекст компании Oboyma Lab.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="expert-mode" class="tab-content">
+            <div class="page-header">
+                <div>
+                    <h1>Режим эксперта (Ручной фильтр)</h1>
+                    <p>Точная настройка параметров поиска для парсеров.</p>
+                </div>
+                <div class="flex gap-2">
+                    <button class="btn btn-ghost" onclick="resetForm()">Сбросить</button>
+                    <button class="btn btn-primary" onclick="saveExpertSettings()"><i class="fa-solid fa-floppy-disk"></i> Сохранить</button>
+                </div>
+            </div>
+
+            <div class="settings-layout-form">
+                <div class="form-card">
+                    <h2 class="mb-6"><i class="fa-solid fa-building text-primary mr-2"></i> Контекст компании</h2>
+                    
+                    <div class="form-group">
+                        <label class="form-label">О чем ваша компания?</label>
+                        <textarea class="form-control" placeholder="Мы — лаборатория инноваций Oboyma Lab..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Ключевые услуги</label>
+                        <textarea class="form-control" rows="3" placeholder="- Настройка n8n&#10;- Внедрение AI-ассистентов"></textarea>
+                    </div>
+
+                    <div style="height: 1px; background: var(--border-color); margin: 32px 0;"></div>
+
+                    <h2 class="mb-6"><i class="fa-solid fa-filter text-primary mr-2"></i> Фильтрация запросов</h2>
+                    <div class="form-group">
+                        <label class="form-label" style="color: var(--success)">Позитивный фильтр (Кого ищем?)</label>
+                        <textarea class="form-control" rows="4" style="border-color: var(--success-light);" placeholder="Ищем людей, которые..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" style="color: var(--danger)">Негативный фильтр (Что игнорируем?)</label>
+                        <textarea class="form-control" rows="4" style="border-color: var(--danger-light);" placeholder="- Ищут бесплатные курсы..."></textarea>
+                    </div>
+                </div>
+                <div>
+                    <div class="info-panel">
+                        <h3><i class="fa-solid fa-lightbulb text-warning"></i> Совет по настройке</h3>
+                        <p class="mb-4 text-sm text-main">Чем точнее описан негативный фильтр, тем чище Входящие.</p>
+                        <div style="padding-top: 16px; border-top: 1px solid var(--primary-border);">
+                            <p class="text-sm font-semibold mb-2">Не хотите вручную?</p>
+                            <button class="btn btn-outline" style="width: 100%; background: white;" onclick="switchTab('ai-setup')">
+                                <i class="fa-solid fa-wand-magic-sparkles text-primary"></i> Поручить ИИ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="integrations" class="tab-content">
+            <div class="page-header">
+                <div>
+                    <h1>Интеграции Workspace</h1>
+                    <p>Подключите Oboyma Leads к вашей ИТ-инфраструктуре.</p>
+                </div>
+            </div>
+
+            <div class="integrations-grid">
+                <div class="integration-card" style="border-color: var(--primary-blue); box-shadow: 0 0 0 1px var(--primary-blue);">
+                    <div class="integration-header">
+                        <div class="integration-icon icon-n8n"><i class="fa-solid fa-code-branch"></i></div>
+                        <span class="badge badge-success">Подключено</span>
+                    </div>
+                    <h3 class="mb-2">n8n (Workflow Automation)</h3>
+                    <p class="integration-desc">Основной шлюз. Настроен вебхук для отправки лидов. Активно 2 сценария маршрутизации.</p>
+                    <div class="integration-footer">
+                        <span class="text-sm text-muted">Пинг: 2 мин назад</span>
+                        <button class="btn btn-outline text-sm" style="padding: 6px 12px;">Настроить</button>
+                    </div>
+                </div>
+
+                <div class="integration-card">
+                    <div class="integration-header">
+                        <div class="integration-icon icon-amocrm"><i class="fa-solid fa-address-book"></i></div>
+                        <span class="badge badge-gray">Доступно</span>
+                    </div>
+                    <h3 class="mb-2">amoCRM / Битрикс24</h3>
+                    <p class="integration-desc">Прямая интеграция для создания сделок минуя n8n.</p>
+                    <div class="integration-footer">
+                        <button class="btn btn-primary text-sm w-full">Подключить CRM</button>
+                    </div>
+                </div>
+
+                <div class="integration-card">
+                    <div class="integration-header">
+                        <div class="flex gap-2">
+                            <div class="integration-icon icon-buildin"><i class="fa-solid fa-layer-group"></i></div>
+                            <div class="integration-icon icon-younote"><i class="fa-solid fa-book-open"></i></div>
+                        </div>
+                        <span class="badge badge-blue">База знаний</span>
+                    </div>
+                    <h3 class="mb-2">Buildin.ai & YouNote</h3>
+                    <p class="integration-desc">Подключите базы знаний для обучения ИИ-ассистента.</p>
+                    <div class="integration-footer">
+                        <button class="btn btn-outline text-sm w-full">Синхронизировать БД</button>
+                    </div>
+                </div>
+
+                <div class="integration-card">
+                    <div class="integration-header">
+                        <div class="integration-icon icon-getcourse"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <span class="badge badge-warning">Внимание</span>
+                    </div>
+                    <h3 class="mb-2">GetCourse</h3>
+                    <p class="integration-desc">Отслеживайте оплаты. <b>Внимание:</b> комиссия 14% на процессинг. Нужна оптимизация.</p>
+                    <div class="integration-footer">
+                        <button class="btn btn-outline text-sm w-full">Анализ эквайринга</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="team" class="tab-content">
+            <div class="page-header">
+                <div>
+                    <h1>Команда Oboyma Lab</h1>
+                    <p>Управляйте доступами сотрудников.</p>
+                </div>
+                <button class="btn btn-primary" onclick="openModal('inviteModal')"><i class="fa-solid fa-user-plus"></i> Пригласить</button>
+            </div>
+
+            <div class="card" style="padding: 0; overflow: hidden;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Пользователь</th>
+                            <th>Роль</th>
+                            <th>Доступ к проектам</th>
+                            <th>Последний вход</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="user-cell">
+                                    <div class="avatar" style="background:var(--primary-blue); color:white;">А</div>
+                                    <div>
+                                        <div class="text-bold">Арина (Вы)</div>
+                                        <div class="text-sm text-muted">owner@oboymalab.com</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="badge badge-purple">Владелец</span></td>
+                            <td>Все проекты</td>
+                            <td class="text-muted">Сейчас</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="user-cell">
+                                    <div class="avatar" style="background:#fce7f3; color:#db2777;">М</div>
+                                    <div>
+                                        <div class="text-bold">Маша</div>
+                                        <div class="text-sm text-muted">masha@oboymalab.com</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="badge badge-blue">Менеджер (Sales)</span></td>
+                            <td>Только "Внедрение ИИ"</td>
+                            <td class="text-muted">Вчера, 14:20</td>
+                            <td style="text-align: right;"><button class="btn btn-ghost"><i class="fa-solid fa-ellipsis-vertical"></i></button></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="user-cell">
+                                    <div class="avatar" style="background:#e0f2fe; color:#0284c7;">I</div>
+                                    <div>
+                                        <div class="text-bold">Igor (Team Alibi)</div>
+                                        <div class="text-sm text-muted">igor.s@example.com</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="badge badge-gray">Гость</span></td>
+                            <td>Только "Проект Alibi"</td>
+                            <td class="text-muted">05 Апр 2026</td>
+                            <td style="text-align: right;"><button class="btn btn-ghost"><i class="fa-solid fa-ellipsis-vertical"></i></button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="billing" class="tab-content">
+            <div class="page-header">
+                <div>
+                    <h1>Тарифы и лимиты</h1>
+                    <p>Управление подпиской Workspace. Текущий тариф: <b>AI Pro</b>.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="text-sm text-muted">Ежемесячно</span>
+                    <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+                    <span class="text-sm text-bold">Ежегодно (-20%)</span>
+                </div>
+            </div>
+
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Starter</h3>
+                    <p class="text-sm text-muted mt-2">Для соло-специалистов.</p>
+                    <div class="price-wrap"><div class="price">2 900₽ <span>/ мес</span></div></div>
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-check"></i> До 2-х проектов</li>
+                        <li><i class="fa-solid fa-check"></i> Парсинг 5 каналов</li>
+                        <li class="disabled"><i class="fa-solid fa-xmark"></i> Webhook & API</li>
+                    </ul>
+                    <button class="btn btn-outline w-full">Перейти</button>
+                </div>
+
+                <div class="pricing-card popular">
+                    <div class="pricing-badge">Текущий план</div>
+                    <h3 style="color: var(--primary-blue);">AI Pro</h3>
+                    <p class="text-sm text-muted mt-2">Идеально для агентств и студий.</p>
+                    <div class="price-wrap"><div class="price">7 900₽ <span>/ мес</span></div></div>
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-check"></i> <b>Безлимитные проекты</b></li>
+                        <li><i class="fa-solid fa-check"></i> Парсинг до 30 каналов</li>
+                        <li><i class="fa-solid fa-check"></i> Интеграция с n8n / CRM</li>
+                        <li><i class="fa-solid fa-check"></i> До 5 членов команды</li>
+                    </ul>
+                    <button class="btn btn-primary w-full" disabled>Активно до 15.05.2026</button>
+                </div>
+
+                <div class="pricing-card">
+                    <h3>Enterprise</h3>
+                    <p class="text-sm text-muted mt-2">Кастомные решения и SLA.</p>
+                    <div class="price-wrap"><div class="price">25 000₽ <span>/ мес</span></div></div>
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-check"></i> Всё из тарифа Pro</li>
+                        <li><i class="fa-solid fa-check"></i> White Label / Домен</li>
+                        <li><i class="fa-solid fa-check"></i> Персональный менеджер</li>
+                    </ul>
+                    <button class="btn btn-outline w-full" style="border-color: var(--text-main);">Отдел продаж</button>
+                </div>
+            </div>
+
+            <div class="card" style="padding: 0; overflow: hidden;">
+                <div class="p-6 border-bottom" style="border-bottom: 1px solid var(--border-light);">
+                    <h3 class="m-0">История транзакций</h3>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Дата</th>
+                            <th>Описание</th>
+                            <th>Сумма</th>
+                            <th>Статус</th>
+                            <th>Чек</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>15 Апр 2026</td>
+                            <td>Продление тарифа AI Pro (Ежемесячно)</td>
+                            <td class="text-bold">7 900 ₽</td>
+                            <td><span class="badge badge-success">Успешно</span></td>
+                            <td><a href="#" style="color:var(--primary-blue); font-size:12px;">PDF</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="user-settings" class="tab-content">
+            <div class="page-header">
+                <div>
+                    <h1>Настройки профиля</h1>
+                    <p>Управляйте личными данными, безопасностью и уведомлениями.</p>
+                </div>
+            </div>
+
+            <div class="settings-layout-tabs">
+                <div class="settings-nav">
+                    <div class="set-nav-item active" onclick="switchSettingsTab('prof-general', this)">Основное</div>
+                    <div class="set-nav-item" onclick="switchSettingsTab('prof-security', this)">Безопасность</div>
+                    <div class="set-nav-item" onclick="switchSettingsTab('prof-notify', this)">Уведомления</div>
+                </div>
+
+                <div class="card">
+                    <div id="prof-general" class="settings-section active">
+                        <h2 class="mb-6">Личные данные</h2>
+                        <div class="flex items-center gap-6 mb-8">
+                            <div class="avatar avatar-lg">А</div>
+                            <div>
+                                <button class="btn btn-outline mb-2">Загрузить фото</button>
+                                <p class="text-sm">JPG, GIF или PNG. До 2MB.</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="form-group">
+                                <label class="form-label">Имя</label>
+                                <input type="text" class="form-control" value="Арина">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Фамилия</label>
+                                <input type="text" class="form-control" placeholder="Укажите фамилию">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Email адрес</label>
+                            <input type="email" class="form-control" value="owner@oboymalab.com" readonly style="background: var(--bg-color); color: var(--text-muted);">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Должность / Компания</label>
+                            <input type="text" class="form-control" value="Founder @ Oboyma Lab">
+                        </div>
+
+                        <div class="mt-8 pt-6" style="border-top: 1px solid var(--border-light);">
+                            <button class="btn btn-primary" onclick="showToast('Профиль обновлен!')">Сохранить изменения</button>
+                        </div>
+                    </div>
+
+                    <div id="prof-security" class="settings-section">
+                        <h2 class="mb-6">Изменение пароля</h2>
+                        <div class="form-group">
+                            <label class="form-label">Текущий пароль</label>
+                            <input type="password" class="form-control" placeholder="••••••••">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Новый пароль</label>
+                            <input type="password" class="form-control" placeholder="Минимум 8 символов">
+                        </div>
+                        <button class="btn btn-primary mt-4" onclick="showToast('Пароль успешно изменен')">Обновить пароль</button>
+
+                        <h2 class="mb-4 mt-8 pt-8" style="border-top: 1px solid var(--border-light);">Двухфакторная аутентификация</h2>
+                        <button class="btn btn-outline"><i class="fa-solid fa-shield-halved"></i> Включить 2FA</button>
+                    </div>
+
+                    <div id="prof-notify" class="settings-section">
+                        <h2 class="mb-6">Настройка уведомлений</h2>
+                        <div class="flex justify-between items-center mb-6 pb-4" style="border-bottom: 1px solid var(--border-light);">
+                            <div>
+                                <div class="text-bold mb-1">Новые лиды (Горячие)</div>
+                                <div class="text-sm text-muted">Получать email при совпадении фильтра > 90%</div>
+                            </div>
+                            <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+                        </div>
+                        
+                        <div class="flex justify-between items-center mb-6">
+                            <div>
+                                <div class="text-bold mb-1">Telegram Бот</div>
+                                <div class="text-sm text-muted">Отправлять уведомления напрямую в ваш Telegram.</div>
+                            </div>
+                            <button class="btn btn-outline text-sm"><i class="fa-brands fa-telegram"></i> Подключить бота</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- 1. ГЛОБАЛЬНАЯ НАВИГАЦИЯ ---
+        const navItems = document.querySelectorAll('.nav-item[data-tab], .user-profile-card[data-tab]');
+        const tabs = document.querySelectorAll('.tab-content');
+
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const target = item.getAttribute('data-tab');
+                
+                navItems.forEach(i => i.classList.remove('active'));
+                tabs.forEach(t => t.classList.remove('active'));
+                
+                item.classList.add('active');
+                const activeTab = document.getElementById(target);
+                if(activeTab) {
+                    activeTab.classList.add('active');
+                    activeTab.style.animation = 'none';
+                    activeTab.offsetHeight; // trigger reflow
+                    activeTab.style.animation = null; 
+                }
+            });
         });
-        renderChatsList($('#chatSearch').value || '');
-      };
 
-      document.body.addEventListener('change', (e) => {
-        if (e.target.matches('input[data-chat-id]')) {
-          const p = getProject();
-          const chat = p.chats.find(c => c.id === e.target.dataset.chatId);
-          if (chat) chat.enabled = e.target.checked;
+        // Функция переключения вкладок из кода
+        function switchTab(tabId) {
+            const targetNav = document.querySelector(`.nav-item[data-tab="${tabId}"]`);
+            if(targetNav) targetNav.click();
         }
-      });
 
-      // Analytics toggle
-      $('#dailyBtn').onclick = () => { state.analyticsMode = 'daily'; renderAnalytics(); };
-      $('#monthlyBtn').onclick = () => { state.analyticsMode = 'monthly'; renderAnalytics(); };
+        // --- 2. НАВИГАЦИЯ НАСТРОЕК ПРОФИЛЯ ---
+        function switchSettingsTab(targetId, element) {
+            document.querySelectorAll('.set-nav-item').forEach(n => n.classList.remove('active'));
+            element.classList.add('active');
 
-      // Kanban drag and drop
-      document.body.addEventListener('dragstart', (e) => {
-        const card = e.target.closest('.lead-card');
-        if (!card) return;
-        state.dragLeadId = card.dataset.leadId;
-        state.dragFromStage = card.dataset.stage;
-        card.classList.add('dragging');
-      });
+            document.querySelectorAll('.settings-section').forEach(s => s.classList.remove('active'));
+            document.getElementById(targetId).classList.add('active');
+        }
 
-      document.body.addEventListener('dragend', (e) => {
-        const card = e.target.closest('.lead-card');
-        if (card) card.classList.remove('dragging');
-        state.dragLeadId = null;
-        state.dragFromStage = null;
-        $$('.kanban-col').forEach(col => col.classList.remove('drag-over'));
-      });
+        // --- 3. СИСТЕМА УВЕДОМЛЕНИЙ (ТОСТЫ) ---
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            
+            let icon = '<i class="fa-solid fa-check-circle" style="color: var(--success)"></i>';
+            if(type === 'info') icon = '<i class="fa-solid fa-circle-info" style="color: var(--primary-blue)"></i>';
+            if(type === 'warning') icon = '<i class="fa-solid fa-triangle-exclamation" style="color: var(--warning)"></i>';
+            
+            toast.innerHTML = `${icon} <span>${message}</span>`;
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'slideOut 0.3s forwards';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
 
-      document.body.addEventListener('dragover', (e) => {
-        const col = e.target.closest('.kanban-col');
-        if (!col) return;
-        e.preventDefault();
-      });
+        // --- 4. МОДАЛЬНЫЕ ОКНА ---
+        function openModal(id) {
+            document.getElementById(id).style.display = 'flex';
+        }
 
-      document.body.addEventListener('dragenter', (e) => {
-        const col = e.target.closest('.kanban-col');
-        if (col) col.classList.add('drag-over');
-      });
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
 
-      document.body.addEventListener('dragleave', (e) => {
-        const col = e.target.closest('.kanban-col');
-        if (col && !col.contains(e.relatedTarget)) col.classList.remove('drag-over');
-      });
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal-overlay')) {
+                event.target.style.display = 'none';
+            }
+        }
 
-      document.body.addEventListener('drop', (e) => {
-        const col = e.target.closest('.kanban-col');
-        if (!col || !state.dragLeadId || !state.dragFromStage) return;
-        e.preventDefault();
-        moveLead(state.dragLeadId, state.dragFromStage, col.dataset.stage);
-      });
+        // --- 5. ФУНКЦИИ В 1 ВЕРСИИ (Каналы, Эксперт режим) ---
+        function submitSuggestion() {
+            const input = document.getElementById('suggestInput');
+            if(!input.value) {
+                showToast('Пожалуйста, введите ссылку', 'warning');
+                return;
+            }
+            showToast('Канал отправлен на модерацию!', 'success');
+            input.value = '';
+            closeModal('suggestChannelModal');
+        }
 
-      // Modal
-      $('#leadModal').onclick = (e) => { if (e.target.id === 'leadModal') $('#leadModal').classList.remove('active'); };
-      $('#inviteBtn').onclick = () => alert('Демо: приглашение менеджеру отправлено.');
-    }
+        const platformBtns = document.querySelectorAll('.platform-btn');
+        platformBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                if(btn.style.cursor === 'not-allowed') return;
+                platformBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            });
+        });
 
-    function renderAll() {
-      renderTopbar();
-      renderProjects();
-      renderProjectWorkspace();
-      renderBilling();
-      renderTeam();
-    }
+        function searchChannels() {
+            const resultsDiv = document.getElementById('search-results');
+            resultsDiv.style.display = 'block';
+            resultsDiv.style.animation = 'fadeIn 0.3s ease';
+            showToast('Поиск завершен', 'info');
+        }
 
-    bindEvents();
-    renderAll();
-  </script>
+        function addFoundChannel(btnElement) {
+            btnElement.innerHTML = '<i class="fa-solid fa-check"></i> Добавлено';
+            btnElement.classList.remove('btn-outline');
+            btnElement.classList.add('btn-primary');
+            btnElement.style.background = 'var(--success)';
+            btnElement.style.borderColor = 'var(--success)';
+            showToast('Канал успешно добавлен в проект', 'success');
+        }
+
+        function saveExpertSettings() {
+            const btn = event.currentTarget;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Сохраняем...';
+            btn.style.opacity = '0.8';
+            
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.style.opacity = '1';
+                showToast('Настройки успешно сохранены!', 'success');
+            }, 800);
+        }
+
+        function resetForm() {
+            if(confirm('Вы уверены, что хотите очистить все поля?')) {
+                document.querySelectorAll('#expert-mode textarea').forEach(ta => ta.value = '');
+                showToast('Форма очищена', 'info');
+            }
+        }
+
+        // --- 6. DRAG AND DROP (КАНБАН) ---
+        function allowDrop(ev) {
+            ev.preventDefault();
+            ev.currentTarget.style.borderColor = 'var(--primary-blue)';
+            ev.currentTarget.style.background = 'var(--primary-light)';
+        }
+
+        function drag(ev) {
+            ev.dataTransfer.setData("text", ev.target.id);
+            ev.target.style.opacity = '0.5';
+        }
+
+        function drop(ev) {
+            ev.preventDefault();
+            const data = ev.dataTransfer.getData("text");
+            const draggedElement = document.getElementById(data);
+            if(!draggedElement) return;
+            
+            draggedElement.style.opacity = '1';
+            
+            const column = ev.currentTarget;
+            column.style.borderColor = 'var(--border-color)';
+            column.style.background = 'var(--bg-color)';
+            
+            const cardsContainer = column.querySelector('.kanban-cards');
+            
+            if(cardsContainer.innerHTML.includes('Перетащите сюда лиды')) {
+                cardsContainer.innerHTML = '';
+                cardsContainer.style.justifyContent = 'flex-start';
+                cardsContainer.style.textAlign = 'left';
+            }
+            
+            cardsContainer.appendChild(draggedElement);
+            updateKanbanCounters();
+            showToast('Статус лида обновлен', 'success');
+        }
+
+        document.querySelectorAll('.kanban-column').forEach(col => {
+            col.addEventListener('dragleave', (ev) => {
+                ev.currentTarget.style.borderColor = 'var(--border-color)';
+                ev.currentTarget.style.background = 'var(--bg-color)';
+            });
+            col.addEventListener('dragend', (ev) => {
+                ev.target.style.opacity = '1';
+            });
+        });
+
+        function updateKanbanCounters() {
+            const columns = ['col-new', 'col-progress', 'col-done'];
+            columns.forEach(id => {
+                const col = document.getElementById(id);
+                if(!col) return;
+                const count = col.querySelectorAll('.lead-card').length;
+                const badge = col.querySelector('.kanban-header .badge');
+                if(badge) {
+                    if (id === 'col-done' && badge.innerText === 'Готово') return; 
+                    badge.innerText = count;
+                }
+            });
+        }
+        
+    </script>
 </body>
 </html>
